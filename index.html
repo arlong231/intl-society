@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>7차시 | 헌 옷 국제 회의 준비</title>
+<style>
+:root{--navy:#1B2A4A;--purple:#7B3FB0;--lpur:#F1ECFA;--blue:#1D5FA8;--lblue:#E3EEF9;--green:#23784A;--lgreen:#E2F1E7;
+--orange:#C0641B;--lorange:#FBEBDD;--gray:#6B7280;--line:#D6D9E0;--bg:#F7F8FB}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"NanumGothic","나눔고딕","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--navy);background:var(--bg)}
+.wrap{max-width:980px;margin:0 auto;padding:16px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tag{border:1.5px solid var(--navy);border-radius:20px;padding:4px 14px;font-weight:700;font-size:14px;background:#fff}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.st{font-size:13px;padding:4px 10px;border-radius:12px;background:#E9EBF0;color:var(--gray);font-weight:700}
+.st.on{background:var(--purple);color:#fff}.st.done{background:var(--lpur);color:var(--purple)}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px 22px}
+h1{font-size:28px;margin:4px 0 10px;line-height:1.3}
+h2{font-size:24px;margin:0 0 6px;line-height:1.35}
+.sub{font-size:17px;color:#374151;line-height:1.65;margin:4px 0 12px}
+.hl{color:var(--purple);font-weight:800}.or{color:var(--orange);font-weight:800}.bl{color:var(--blue);font-weight:800}
+.turn{display:inline-block;background:var(--lorange);color:var(--orange);font-weight:800;border-radius:10px;padding:5px 12px;font-size:15px;margin:2px 0 10px}
+.talk{background:var(--lpur);border-radius:12px;padding:10px 14px;font-size:16px;margin:10px 0;line-height:1.55}
+.talk b{color:var(--purple)}
+input[type=text]{width:100%;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-family:inherit}
+input[type=text]:focus{outline:none;border-color:var(--purple)}
+.btn{display:inline-block;border:none;border-radius:14px;padding:14px 22px;font-size:19px;font-weight:800;font-family:inherit;background:var(--purple);color:#fff;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--purple);border:2px solid var(--purple)}
+.btn.wide{display:block;width:100%;margin-top:14px}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:12px;border-radius:12px;padding:12px 15px;font-size:17px;line-height:1.6;display:none}
+.fb.ok{display:block;background:var(--lgreen);border-left:6px solid var(--green)}
+.fb.no{display:block;background:var(--lorange);border-left:6px solid var(--orange)}
+.hidden{display:none!important}
+/* matching */
+.mgrid{display:grid;grid-template-columns:1fr 1.6fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font-size:17px;text-align:left;font-family:inherit;color:var(--navy);cursor:pointer;line-height:1.45}
+.chip.term{font-weight:800;text-align:center}
+.chip.sel{border-color:var(--purple);background:var(--lpur)}
+.chip.paired{background:var(--lgreen);border-color:var(--green);color:var(--green);cursor:default}
+.chip.bad{animation:shake .3s;border-color:var(--orange)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* concept map */
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-bottom:12px}
+.pill{border:2px solid var(--navy);background:#fff;border-radius:22px;padding:8px 14px;font-size:17px;font-weight:700;font-family:inherit;color:var(--navy);cursor:pointer}
+.pill.sel{background:var(--navy);color:#fff}
+.pill.right{border-color:var(--green);background:var(--lgreen);color:var(--green)}
+.pill.wrong{border-color:var(--orange);background:var(--lorange);color:var(--orange)}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.center{grid-column:1/3;text-align:center;font-size:22px;font-weight:900;color:#fff;background:var(--purple);border-radius:14px;padding:10px}
+.branch{border:2px solid var(--line);border-radius:14px;padding:10px;min-height:120px;background:#fff;cursor:pointer}
+.branch h3{margin:0 0 8px;font-size:18px}
+.branch .in{display:flex;flex-wrap:wrap;gap:6px}
+.b1{border-color:var(--blue)}.b1 h3{color:var(--blue)}
+.b2{border-color:var(--green)}.b2 h3{color:var(--green)}
+.b3{border-color:var(--orange)}.b3 h3{color:var(--orange)}
+.b4{border-color:var(--purple)}.b4 h3{color:var(--purple)}
+.links{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.link{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:18px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.link b{background:var(--lblue);padding:4px 10px;border-radius:8px}
+select{font-size:17px;padding:8px;border-radius:10px;border:2px solid var(--purple);font-family:inherit;color:var(--navy);background:#fff;max-width:100%}
+.link.ok{border-color:var(--green);background:var(--lgreen)}.link.no{border-color:var(--orange);background:var(--lorange)}
+/* timeline */
+.tl{display:flex;flex-direction:column;gap:8px}
+.ev{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;font-size:17px;cursor:pointer;line-height:1.45}
+.ev .n{width:34px;height:34px;flex:none;border-radius:50%;background:#E9EBF0;display:flex;align-items:center;justify-content:center;font-weight:900}
+.ev.placed{border-color:var(--purple)}.ev.placed .n{background:var(--purple);color:#fff}
+.ev .yr{margin-left:auto;font-weight:900;color:var(--green);display:none}
+.ev.reveal .yr{display:block}
+.ev.wrongpos{border-color:var(--orange);background:var(--lorange)}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:17px;text-align:left;font-family:inherit;color:var(--navy);cursor:pointer}
+.opt.sel{border-color:var(--purple);background:var(--lpur)}
+.opt.ok{border-color:var(--green);background:var(--lgreen)}
+.opt.no{border-color:var(--orange);background:var(--lorange)}
+/* hormuz */
+.svgbox{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px;margin:8px 0}
+svg{width:100%;height:auto;display:block}
+.slider{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;margin:8px 0}
+input[type=range]{flex:1;accent-color:var(--purple);height:30px}
+.big{font-size:22px;font-weight:900}
+.summary div{padding:8px 0;border-bottom:1px dashed var(--line);font-size:17px;line-height:1.6}
+.score{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.score span{background:var(--lpur);border-radius:12px;padding:8px 14px;font-size:17px}
+.score b{color:var(--purple)}
+.src{font-size:12px;color:var(--gray);margin-top:6px}
+@media(max-width:640px){.mgrid{grid-template-columns:1fr 1.3fr}.chip{font-size:15px}.map{grid-template-columns:1fr}.center{grid-column:1}h1{font-size:24px}}
+
+.band{position:sticky;top:0;z-index:20;border-radius:0 0 14px 14px;color:#fff;font-weight:900;font-size:26px;text-align:center;padding:10px;margin:-16px -16px 12px;letter-spacing:1px}
+.chain{display:flex;flex-direction:column;gap:10px}
+.cstep{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:19px;line-height:1.7}
+.cstep .no{width:36px;height:36px;border-radius:50%;flex:none;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.cstep.ok{border-color:var(--green);background:var(--lgreen)}.cstep.no2{border-color:var(--orange);background:var(--lorange)}
+.arrow{text-align:center;font-size:22px;color:var(--gray);margin:-4px 0}
+.check{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:11px 14px;font-size:18px;background:#fff;cursor:pointer}
+.check input{width:24px;height:24px;accent-color:var(--purple)}
+.check.ok{border-color:var(--green);background:var(--lgreen)}.check.no{border-color:var(--orange);background:var(--lorange)}
+.read{background:#FFFDF6;border:2px solid #EADFC2;border-radius:14px;padding:14px 18px;font-size:18px;line-height:1.8;margin:8px 0}
+.read p{margin:0 0 8px}.read b{color:var(--orange)}
+.gate{text-align:center;padding:10px}
+.gate .hand{font-size:70px}
+.model{background:var(--lgreen);border-left:6px solid var(--green);border-radius:12px;padding:14px 16px;font-size:18px;line-height:1.7;margin-top:12px}
+table.tt{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+table.tt td,table.tt th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+table.tt th{background:var(--lpur)}
+</style>
+</head>
+<body>
+<style>
+.actor{display:flex;align-items:center;gap:14px;border-radius:16px;padding:14px 18px;color:#fff;margin-bottom:10px}
+.actor .ico{width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.actor .ico svg{width:30px;height:30px}
+.actor h2{color:#fff;margin:0}
+.actor p{margin:2px 0 0;font-size:16px;opacity:.95}
+.actor .ty{margin-left:auto;background:#fff;border-radius:16px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+details.docs{border:2px solid #EADFC2;background:#FFFDF6;border-radius:14px;padding:8px 14px;margin:8px 0}
+details.docs summary{font-weight:800;font-size:17px;cursor:pointer;padding:4px 0}
+.doc{font-size:17px;line-height:1.7;margin:8px 0}
+.doc .dn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:1px 9px;font-size:14px;font-weight:800;margin-right:6px}
+.box4{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:14px 0;background:#fff}
+.box4 h3{margin:0 0 6px;font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.box4 .k{width:30px;height:30px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.box4.passed{border-color:var(--green)}
+.pass{margin-left:auto;font-size:14px;color:var(--green);font-weight:800}
+.hint{font-size:15px;color:var(--gray);margin:2px 0 8px}
+.frame{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;line-height:1.9}
+.frame input[type=text]{width:auto;flex:1;min-width:150px;font-size:18px;padding:8px 10px}
+.frame select{font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tg{border:2px solid var(--line);background:#fff;border-radius:22px;padding:8px 14px;font-size:16.5px;font-weight:700;font-family:inherit;color:var(--navy);cursor:pointer}
+.tg.on{border-color:var(--purple);background:var(--purple);color:#fff}
+.tg.ok{border-color:var(--green);background:var(--lgreen);color:var(--green)}
+.tg.no{border-color:var(--orange);background:var(--lorange);color:var(--orange)}
+.word{border:1.5px dashed var(--purple);background:var(--lpur);border-radius:16px;padding:5px 11px;font-size:15.5px;font-family:inherit;color:var(--purple);cursor:pointer;font-weight:700}
+.coachbtn{background:#fff;border:2px solid #0F766E;color:#0F766E;border-radius:12px;padding:8px 14px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer;margin-top:10px}
+.coach{display:none;margin-top:10px;background:#ECFDF5;border:2px solid #0F766E;border-radius:14px;padding:10px 14px;font-size:16.5px;line-height:1.65}
+.coach.show{display:block}
+.coach .q{margin:4px 0}
+.coach.warn{background:#FFF7ED;border-color:#C0641B}
+.qitem{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff}
+.qitem .ex{font-size:18px;font-weight:800;margin-bottom:6px}
+.res{background:#fff;border:3px solid var(--purple);border-radius:18px;padding:16px 18px}
+.res .who{font-size:22px;font-weight:900}
+.res table{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}
+.res td{border:1px solid var(--line);padding:8px;vertical-align:top;line-height:1.55}
+.res td:first-child{width:22%;font-weight:800;background:#F6F3FC}
+.cam{background:#FFF4D6;border:2px dashed #E0A800;border-radius:12px;padding:10px 14px;font-size:17px;font-weight:800;margin-top:12px;text-align:center}
+.example{background:#F8FAFC;border:2px dashed #94A3B8;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.7;margin:10px 0}
+.saved{background:var(--lblue);border:2px solid var(--blue);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:17px}
+</style>
+<div class="wrap"><div class="band" id="band"></div>
+  <div class="top">
+    <span class="tag">7차시 · 국제 사회의 행위 주체</span>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div id="app" class="card"></div>
+</div>
+
+<script>
+/* ===== 교사 설정 ===== */
+const TEACHER_CODE = "1207";   // 선생님 확인 코드 (학생에게 알려 주지 마세요)
+const REVIEW_URL = "";         // 1~6차시 복습 퀴즈(구글 폼) 주소를 따옴표 안에 붙여 넣으세요
+
+const KEY = "clothes7_v1";
+let S = {ids:[], pair:"", turn:0, g:-1, quiz:0, wantA:"", wantB:"", acts:[], power:[], pDoc:"", pWhy:"", jT:"", jR:"", jWhy:"",
+         s2:"", s3:"", tgt:"", req:"", ok:{}, tries:{}, speaker:"", final:"", step:0};
+const STEPS = ["시작","① 행위 주체 퀴즈","② 우리 모둠 조사","③ 발언문","④ 모둠 발언 정하기"];
+const COLORS = ["#6B7280","#1D5FA8","#23784A","#C0641B","#7B3FB0"];
+let step = 0;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const app = () => $("#app");
+const esc = t => String(t||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){ try{ S.step=step; localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ return null; } }
+function jo(w, a, b){ const s=String(w||"").trim(); const c=s.charCodeAt(s.length-1);
+  if(c>=0xAC00 && c<=0xD7A3) return s + (((c-0xAC00)%28)>0 ? a : b); return s + a + "(" + b + ")"; }
+function who(){ return S.ids[S.turn % S.ids.length] }
+function nextTurn(){ S.turn++; save(); if(S.ids.length===1) return; const t=$("#turnLbl"); if(t) t.textContent = "👉 지금 누를 사람: " + who(); }
+function turnTag(){
+  if(S.ids.length===1) return `<div class="turn" id="turnLbl">👤 혼자 진행: 고르기 전에 자료에서 근거를 찾아 소리 내어 말해 보세요</div>`;
+  return `<div class="turn" id="turnLbl">👉 지금 누를 사람: ${who()}</div>` }
+function band(txt, color){ const b=$("#band"); b.textContent=txt; b.style.background=color; }
+function drawSteps(){
+  $("#steps").innerHTML = STEPS.map((t,i)=>`<span class="st ${i===step?'on':i<step?'done':''}">${t}</span>`).join("");
+  band(step===0 ? "7차시 · 헌 옷 국제 회의 준비" : `${STEPS[step]} 진행 중`, COLORS[step]);
+}
+function go(n){ step=n; if(n>0) save(); drawSteps(); [start,quiz,research,speech,finalStep][n](); window.scrollTo(0,0); }
+function gate(title, summaryHtml, next){
+  band("✋ 선생님 확인 기다리는 중", "#E0533D");
+  app().innerHTML = `
+  <div class="gate"><div class="hand">✋</div><h2>${title} 끝!</h2>
+    <p class="sub">손을 들고 선생님을 불러 주세요. 선생님이 확인하고 코드를 넣어 주실 거예요.</p></div>
+  <div class="card" style="background:var(--bg)">${summaryHtml}</div>
+  <div class="row"><input type="text" id="code" placeholder="선생님 코드" inputmode="numeric" style="flex:1"><button class="btn" id="ok">다음 단계 ▶</button></div>
+  <div class="row"><button class="btn ghost" id="bk">◀ 다시 고치기</button></div>
+  <div class="fb" id="gfb"></div>`;
+  $("#ok").onclick=()=>{ if($("#code").value.trim()===TEACHER_CODE) next(); else {$("#gfb").className="fb no";$("#gfb").textContent="코드가 달라요. 선생님을 불러 주세요.";} };
+  $("#bk").onclick=()=>go(step);
+}
+
+/* ===================== 아이콘 (국기 이모지 대신) ===================== */
+const ICON = {
+ "국가": c=>`<svg viewBox="0 0 24 24"><path d="M5 2v20" stroke="${c}" stroke-width="2.2"/><path d="M6 3h12l-3 4 3 4H6z" fill="${c}"/></svg>`,
+ "다국적 기업": c=>`<svg viewBox="0 0 24 24"><path d="M2 21V10l6 3V10l6 3V4h4v17z" fill="${c}"/></svg>`,
+ "정부 간 국제기구": c=>`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${c}" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="${c}" stroke-width="1.6"/></svg>`,
+ "국제 비정부 기구": c=>`<svg viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10z" fill="${c}"/><path d="M17 9c1.5 1.5 1.5 4.5 0 6" stroke="${c}" stroke-width="2" fill="none"/></svg>`,
+ "개인": c=>`<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="${c}"/><path d="M4 21c0-5 4-8 8-8s8 3 8 8z" fill="${c}"/></svg>`
+};
+
+/* ===================== 행위 주체 자료 ===================== */
+const G = [
+ {name:"대한민국 정부", type:"국가", color:"#1D5FA8", sub:"헌 옷을 많이 보내는 나라의 정부",
+  docs:["2022년 우리나라는 미국, 중국, 영국, 독일 다음으로 중고 의류를 많이 수출한 나라였어요. 인구를 생각하면 가장 많은 옷을 버리는 나라라고 할 수 있어요.",
+        "2022년 국내에서 나온 폐의류는 약 10만 6천 톤이에요. 대부분 저개발국에 중고 의류로 수출되고, 국내에서 팔리는 것은 약 5%뿐이에요.",
+        "기후에너지환경부는 폐의류를 '생산자 책임 재활용 제도' 대상에 넣는 방안을 검토하고 있어요. 그러면 옷을 만들거나 수입하는 업체가 재활용 비용을 나누어 내야 해요. 2026년부터 헌 옷 자동 선별 시설 등의 연구도 시작했어요."],
+  acts:[["중고 옷을 세계에서 다섯째로 많이 수출했다",1],["폐의류 대부분을 저개발국으로 수출했다",2],["옷 만드는 업체가 재활용 비용을 내게 하는 제도를 검토했다",3],["헌 옷 자동 선별 시설 연구를 시작했다",3]]},
+ {name:"가나 정부", type:"국가", color:"#C0641B", sub:"헌 옷이 많이 들어오는 서아프리카 나라의 정부",
+  docs:["매주 약 1,500만 벌의 중고 옷이 들어오고 약 40%가 버려진다는 추정이 있어요. 2023년 수입한 중고 옷 14만 톤 가운데 약 5만 4천 톤은 유럽에서 왔어요.",
+        "하지만 수입을 모두 막기는 어려워요. 중고 옷 거래로 약 250만 명이 먹고산다며 수입 금지에 반대하는 목소리도 있어요.",
+        "2026년 3월 가나 환경보호청은 해외 패션 브랜드와 수입업자가 옷이 팔리고 버려진 뒤까지 책임지게 하는 새 규칙을 만들고 있다고 밝혔어요."],
+  acts:[["많은 양의 중고 옷을 수입했다",1],["먹고사는 사람들 때문에 수입을 모두 막지는 않았다",2],["해외 브랜드와 수입업자가 책임지게 하는 새 규칙을 준비했다",3],["입을 수 없는 옷의 수입을 줄이려 했다",3]]},
+ {name:"패스트 패션 기업", type:"다국적 기업", color:"#4B5563", sub:"유행하는 옷을 빠르고 싸게 만들어 세계에 파는 기업",
+  docs:["쉬인, 테무, 자라, H&M 같은 브랜드는 매주 수백 개의 새 디자인을 내놓아요.",
+        "여러 기업이 매장에 헌 옷 수거함을 두고 재활용을 약속했지만, 옷 21벌을 맡기고 추적해 보니 다시 입게 된 옷은 5벌뿐이었어요. H&M에 맡긴 치마는 아프리카 말리의 빈 땅에 버려진 것으로 보였어요.",
+        "가나에서 버려진 옷 201벌을 조사했더니 프라이마크, 막스 앤 스펜서, H&M 같은 브랜드가 나왔어요. 쉬인은 가나의 비영리 단체에 1,500만 달러 기부를 발표했지만, 그린피스는 '보여 주기 기부'라고 비판했어요."],
+  acts:[["매주 수백 개의 새 디자인을 내놓았다",1],["매장에 헌 옷 수거함을 두고 재활용을 약속했다",2],["맡긴 옷 일부가 아프리카에 버려졌다",2],["가나의 단체에 기부를 발표했다",3]]},
+ {name:"바젤 협약·유엔 환경 계획·유럽 연합", type:"정부 간 국제기구", color:"#7B3FB0", sub:"여러 나라 정부가 모여 약속을 만드는 기구",
+  docs:["바젤 협약(1989년)은 유해 폐기물이 나라 사이를 오가는 것을 규제하는 약속이에요. 하지만 헌 옷 같은 섬유 폐기물은 아직 엄격한 규제 대상이 아니에요. 옷 생산량은 15년 동안 두 배로 늘었어요.",
+        "바젤 협약 총회는 2025년 처음으로 헌 옷 문제를 다루었어요. 2026년 회의에서도 규칙을 바로 바꾸지 않고, 다음 총회에 올릴 방안만 정리했어요.",
+        "유럽 연합 의회는 2025년 9월, 유럽에서 옷을 파는 모든 기업이 헌 옷을 모으고 재활용하는 비용을 내도록 하는 법을 통과시켰어요. 패스트 패션 기업에는 더 많이 내게 할 수 있어요."],
+  acts:[["유해 폐기물 이동을 규제하는 협약을 만들었다",1],["2025년 처음으로 헌 옷 문제를 논의했다",2],["다음 총회에 올릴 방안을 정리했다",2],["기업이 재활용 비용을 내게 하는 법을 만들었다(EU)",3]]},
+ {name:"그린피스", type:"국제 비정부 기구", color:"#23784A", sub:"여러 나라 시민이 모여 만든 환경 단체",
+  docs:["2024년 가나를 조사한 보고서에서, 매주 약 1,500만 벌이 들어오지만 거의 절반은 팔 수 없고, 태우거나 버려 공기와 흙과 물이 오염된다고 밝혔어요. 조사한 옷의 약 90%가 플라스틱 섬유였어요.",
+        "'보낸 사람에게 돌려보내기' 캠페인으로 섬유 쓰레기를 컨테이너에 실어 독일로 되돌려 보냈어요.",
+        "2026년 10월 가나 정부에 '죽은 쓰레기' 옷의 수입 금지를 요구했어요. 다만 중고 옷 수입 전체를 막자는 것은 아니라며, 수입 옷의 품질 기준을 만들라고 했어요."],
+  acts:[["가나 현지를 조사해 보고서를 냈다",1],["섬유 쓰레기를 독일로 되돌려 보내는 캠페인을 했다",2],["가나 정부에 '죽은 쓰레기' 옷 수입 금지를 요구했다",3],["수입 옷의 품질 기준을 만들라고 했다",3]]},
+ {name:"옷을 사고 버리는 소비자", type:"개인", color:"#B45309", sub:"우리처럼 옷을 사고 입고 버리는 사람들",
+  docs:["광고는 사람들이 필요한 것보다 더 많은 옷을 사도록 이끌어요. 한 조사에서 사 놓고 입지 않는 옷이 평균 21%였어요.",
+        "많은 사람이 의류 수거함에 넣은 옷이 다시 입히거나 재활용될 것이라고 생각하지만, 실제로는 대부분 태워지거나 묻힌다는 지적이 있어요.",
+        "안 입는 옷을 1대1로 바꾸는 '21% 파티'에서 지난해 3,436점의 옷이 새 주인을 찾았어요."],
+  acts:[["필요보다 많은 옷을 샀다",1],["사 놓고 입지 않는 옷이 많았다",1],["헌 옷을 의류 수거함에 넣었다",2],["옷 교환 행사에 참여해 옷을 바꿔 입었다",3]]}
+];
+const POWERS = ["군사력","경제력","외교","국제 규칙"];
+const POWER_DESC = {"군사력":"무기·군대","경제력":"돈·무역·사고파는 선택","외교":"대화·협상·요구","국제 규칙":"법·협약·결의"};
+/* 코치: 주체에게 어울리지 않는 힘 */
+const BAD_POWER = {
+ 2:{"군사력":"패스트 패션 기업에게 군대나 무기가 있을까요? 기업이 가진 힘은 무엇일까요?","국제 규칙":"기업이 법이나 국제 협약을 직접 만들 수 있을까요? 다시 생각해 보세요."},
+ 3:{"군사력":"국제기구가 군대로 나라를 움직일까요? 국제기구가 쓰는 힘은 무엇일까요?"},
+ 4:{"군사력":"그린피스에게 군대가 있을까요? 그린피스는 어떤 방법으로 사람들을 움직였나요?","국제 규칙":"그린피스가 법이나 협약을 직접 만들 수 있을까요? 법을 만들라고 '요구'하는 것은 어떤 힘일까요?","경제력":"그린피스가 돈이나 무역으로 나라를 움직였나요? 자료를 다시 확인해 보세요."},
+ 5:{"군사력":"소비자에게 군대가 있을까요? 소비자가 가진 힘은 무엇일까요?","국제 규칙":"소비자 한 사람이 법이나 협약을 만들 수 있을까요?","외교":"소비자가 나라와 외교 협상을 할까요? 소비자의 힘은 '무엇을 사고 버릴지 고르는 것'이 아닐까요?"}
+};
+const ACTION_RE = /(했다|한다|하게|못하게|막았|막는|막다|보냈|보낸다|만들었|만든다|않게|수출하|수입하|넣었)/;
+const COERCE_RE = /(강제|처벌|벌금|벌을|당장 금지|금지시)/;
+
+/* ===================== 0 시작 ===================== */
+function start(){
+  const sv = load();
+  app().innerHTML = `
+  ${sv && sv.ids && sv.ids.length && sv.g>=0 ? `<div class="saved">💾 이 디벗에 저장된 기록이 있어요: <b>${esc(sv.ids.join(" · "))}</b>, ${sv.g+1}모둠 ${esc(G[sv.g].name)}
+     <div class="row" style="margin-top:8px"><button class="btn" id="resume" style="flex:1">이어 하기</button><button class="btn ghost" id="fresh">새로 시작</button></div></div>` : ""}
+  <h1>헌 옷은 <span class="hl">누구의</span> 문제일까?</h1>
+  <p class="sub">다음 시간에 <b>헌 옷 국제 회의</b>가 열려요. 오늘은 우리 모둠이 맡은 주체가 되어 <b>조사하고 발언문</b>을 만들어요. 디벗 한 대로 함께 해요.</p>
+  <div class="row" style="margin-top:4px">
+    <input type="text" id="na" placeholder="학번 1 (예: 3215)" inputmode="numeric" maxlength="4" style="flex:1;min-width:130px">
+    <input type="text" id="nb" placeholder="학번 2 (예: 3216)" inputmode="numeric" maxlength="4" style="flex:1;min-width:130px">
+    <input type="text" id="nc" placeholder="학번 3 (예: 3217)" inputmode="numeric" maxlength="4" style="flex:1;min-width:130px">
+    <input type="text" id="nd" placeholder="학번 4 (예: 3218)" inputmode="numeric" maxlength="4" style="flex:1;min-width:130px">
+  </div>
+  <p class="sub" style="font-size:14px;color:var(--gray);margin-top:6px">※ 함께 하는 사람 수만큼 칸을 채우세요. (1~4명) 빈칸은 그대로 두면 돼요.</p>
+  <p class="sub" style="margin-top:14px"><b>우리 모둠</b>을 고르세요. (종이 읽기 자료의 번호)</p>
+  <div class="chips" id="gsel">${G.map((g,i)=>`<button class="tg" data-i="${i}">${i+1}모둠 ${g.name}</button>`).join("")}</div>
+  <button class="btn wide" id="go">시작하기</button>
+  <p style="text-align:right;margin-top:18px"><button class="btn ghost" id="tch" style="font-size:14px;padding:8px 14px">교사용</button></p>`;
+  if($("#resume")){ $("#resume").onclick=()=>{ S=Object.assign(S, sv); go(Math.max(1, sv.step||1)); };
+                    $("#fresh").onclick=()=>{ if(confirm("저장된 기록을 지우고 새로 시작할까요?")){ try{localStorage.removeItem(KEY)}catch(e){} start(); } }; }
+  let gi=-1;
+  $$("#gsel .tg").forEach(b=>b.onclick=()=>{$$("#gsel .tg").forEach(x=>x.classList.remove("on"));b.classList.add("on");gi=+b.dataset.i;});
+  $("#go").onclick = () => {
+    const ids = [$("#na").value.trim(), $("#nb").value.trim(), $("#nc").value.trim(), $("#nd").value.trim()].filter(v=>v);
+    if(!ids.length || ids.some(v=>!/^\d{4}$/.test(v))){ alert("학번을 4자리 숫자로 써 주세요. (예: 3215)"); return; }
+    if(new Set(ids).size !== ids.length){ alert("같은 학번이 있어요. 다시 확인해 주세요."); return; }
+    if(gi<0){ alert("우리 모둠을 골라 주세요."); return; }
+    if(ids.length===1 && !confirm("혼자 진행할까요? 가능하면 다른 짝과 3명이 함께 하는 것이 좋아요.")) return;
+    S = {ids, pair:ids.join(" · "), turn:0, g:gi, quiz:0, wantA:"", wantB:"", acts:[], power:[], pDoc:"", pWhy:"", jT:"", jR:"", jWhy:"", s2:"", s3:"", tgt:"", req:"", ok:{}, tries:{}, speaker:"", final:"", step:1};
+    go(1);
+  };
+  $("#tch").onclick = () => { const c=prompt("교사 코드"); if(c===TEACHER_CODE) teacher(); };
+}
+
+/* ===================== 1 행위 주체 퀴즈 ===================== */
+const TYPES = ["국가","다국적 기업","정부 간 국제기구","국제 비정부 기구","개인"];
+const R1 = [["대한민국 정부","국가"],["패스트 패션 기업 (자라, H&M 등)","다국적 기업"],["바젤 협약 당사국 총회","정부 간 국제기구"],["그린피스","국제 비정부 기구"],["가나 정부","국가"],["유럽 연합(EU)","정부 간 국제기구"],["옷을 사는 소비자","개인"]];
+const R2 = [["국가","자기 영토 안에서 법을 만들고 지키도록 강제할 수 있다"],["정부 간 국제기구","여러 나라가 모여 약속(협약)을 만들지만, 강제하는 힘은 약하다"],["국제 비정부 기구","조사하고 알리는 캠페인으로 여론을 움직인다"],["다국적 기업","무엇을 얼마나 만들고 어디에 팔지 결정한다"],["개인","무엇을 사고 버릴지 고르고, 목소리를 낸다"]];
+function quiz(){
+  const shufR2 = R2.map(r=>r[1]).sort(()=>Math.random()-.5);
+  app().innerHTML = `
+  <h2>① 국제 사회를 움직이는 주체는 누구일까?</h2>
+  <p class="sub">국제 사회에는 나라만 있는 것이 아니에요. 오늘 회의에 나오는 주체들을 알아봐요.</p>
+  ${turnTag()}
+  <div class="talk">💬 누르기 전에 <b>"왜냐하면…"</b>으로 짝에게 말해 주세요.</div>
+  <h3 style="margin:16px 0 6px">라운드 1 · 어떤 주체일까요?</h3>
+  ${R1.map((r,i)=>`<div class="qitem"><div class="ex">${i+1}. ${r[0]}</div><div class="chips" data-q="${i}">${TYPES.map(t=>`<button class="tg" data-v="${t}">${t}</button>`).join("")}</div></div>`).join("")}
+  <div class="fb" id="f1"></div>
+  <div id="r2" class="hidden">
+    <h3 style="margin:18px 0 6px">라운드 2 · 각 주체가 가진 가장 큰 힘은?</h3>
+    ${R2.map((r,i)=>`<div class="link" id="l${i}"><b>${r[0]}</b><select id="s${i}"><option value="">고르기</option>${shufR2.map(o=>`<option>${o}</option>`).join("")}</select></div>`).join("")}
+    <button class="btn wide" id="c2">확인하기</button><div class="fb" id="f2"></div>
+  </div>
+  <div id="r3" class="hidden">
+    <h3 style="margin:18px 0 6px">라운드 3 · O / X</h3>
+    <div class="qitem"><div class="ex">국제 연합(UN)은 세계의 정부여서, 나라들에게 무엇이든 강제할 수 있다.</div>
+    <div class="chips" id="ox"><button class="tg" data-v="O">O</button><button class="tg" data-v="X">X</button></div></div>
+    <div class="fb" id="f3"></div>
+  </div>
+  <button class="btn wide hidden" id="nx">② 우리 모둠 조사로 ▶</button>`;
+  let done=0, tries=0;
+  $$(".qitem .chips[data-q]").forEach(c=>c.querySelectorAll(".tg").forEach(b=>b.onclick=()=>{
+    if(c.dataset.done) return; tries++;
+    const ans=R1[+c.dataset.q][1];
+    if(b.dataset.v===ans){ b.classList.add("ok"); c.dataset.done=1; done++; nextTurn();
+      if(done===R1.length){ $("#f1").className="fb ok"; $("#f1").innerHTML=`<b>라운드 1 통과!</b> 나라(국가)뿐 아니라 <b>기업, 국제기구, 시민 단체, 개인</b>도 국제 사회를 움직여요. 국제기구 가운데 나라 정부가 모인 곳은 <b>정부 간</b> 국제기구, 시민이 모인 곳은 국제 <b>비정부</b> 기구예요.`; $("#r2").classList.remove("hidden"); } }
+    else { b.classList.add("no"); setTimeout(()=>b.classList.remove("no"),500); }
+  }));
+  $$("#r2 select").forEach(s=>s.onchange=nextTurn);
+  $("#c2").onclick=()=>{
+    if(R2.some((r,i)=>!$("#s"+i).value)){ alert("다섯 칸을 모두 골라 주세요."); return; }
+    let ok=0; R2.forEach((r,i)=>{ const e=$("#l"+i); const g=$("#s"+i).value===r[1]; e.classList.remove("ok","no"); e.classList.add(g?"ok":"no"); if(g) ok++; });
+    if(ok===5){ $("#f2").className="fb ok"; $("#f2").innerHTML="<b>라운드 2 통과!</b> 조사할 때 <b>우리 주체가 할 수 있는 일과 쓸 수 있는 힘</b>을 떠올리면 헷갈리지 않아요."; $("#r3").classList.remove("hidden"); }
+    else { $("#f2").className="fb no"; $("#f2").innerHTML=`${ok}/5 맞음. 주황색 칸을 다시 골라 보세요. 힌트: 강제할 수 있는 주체는 하나뿐이에요.`; }
+  };
+  $$("#ox .tg").forEach(b=>b.onclick=()=>{
+    $$("#ox .tg").forEach(x=>x.classList.remove("ok","no"));
+    if(b.dataset.v==="X"){ b.classList.add("ok"); S.quiz=1; save();
+      $("#f3").className="fb ok"; $("#f3").innerHTML="<b>맞아요!</b> 국제 연합은 여러 나라가 모인 기구일 뿐, 나라들 위에 있는 정부가 아니에요. 그렇다면 헌 옷 문제는 <b>누가, 어떻게</b> 풀 수 있을까요? 오늘의 질문이에요."; $("#nx").classList.remove("hidden"); }
+    else { b.classList.add("no"); $("#f3").className="fb no"; $("#f3").innerHTML="라운드 2를 다시 보세요. 국제기구는 강제하는 힘이 강할까요, 약할까요?"; }
+  });
+  $("#nx").onclick=()=>go(2);
+}
+
+/* ===================== 2 우리 모둠 조사 ===================== */
+const WORDS = ["돈(이익)","일자리","생계","깨끗한 환경","주민의 건강","싸고 유행하는 옷","편리함","좋은 이미지","나라의 자원","국제 사회의 신뢰","선원·노동자의 안전","약속(규칙)"];
+function header(){
+  const g=G[S.g];
+  return `<div class="actor" style="background:${g.color}"><span class="ico">${ICON[g.type](g.color)}</span><div><h2>우리는 ${g.name}</h2><p>${g.sub}</p></div><span class="ty" style="color:${g.color}">${g.type}</span></div>`;
+}
+function research(){
+  const g=G[S.g];
+  const others=G.map((x,i)=>i).filter(i=>i!==S.g);
+  app().innerHTML = `${header()}
+  <p class="sub"><b>종이 읽기 자료</b>를 한 사람씩 소리 내어 읽고, 아래 네 칸을 채워요. 칸마다 <b>🤖 코치 점검</b>을 받아야 다음으로 갈 수 있어요.</p>
+  ${turnTag()}
+  <details class="docs"><summary>📄 자료 다시 보기 (종이 자료와 같은 내용)</summary>${g.docs.map((d,i)=>`<div class="doc"><span class="dn">자료 ${i+1}</span>${esc(d)}</div>`).join("")}</details>
+
+  <div class="box4" id="b1"><h3><span class="k" style="background:#1D5FA8">1</span>원하는 것 <span class="pass" id="p1"></span></h3>
+    <div class="hint">${jo(g.name,"은","는")} 이 문제에서 무엇을 얻고 싶고, 무엇을 지키고 싶을까요? <b>한 일</b>이 아니라 <b>바라는 것</b>을 써요. 낱말 상자를 눌러도 돼요.</div>
+    <div class="frame">${jo(g.name,"은","는")} <input type="text" id="wa" value="${esc(S.wantA)}" placeholder="얻고 싶은 것">을(를) 얻고 싶고,
+      <input type="text" id="wb" value="${esc(S.wantB)}" placeholder="지키고 싶은 것">을(를) 지키고 싶다.</div>
+    <div class="chips">${WORDS.map(w=>`<button class="word">${w}</button>`).join("")}</div>
+    <button class="coachbtn" data-b="1">🤖 코치 점검</button><div class="coach" id="c1"></div></div>
+
+  <div class="box4" id="b2"><h3><span class="k" style="background:#23784A">2</span>한 일 <span class="pass" id="p2"></span></h3>
+    <div class="hint">자료에 나온 행동 가운데 <b>가장 중요한 것 2개</b>를 고르세요.</div>
+    <div class="opts" id="acts">${g.acts.map((a,i)=>`<label class="check"><input type="checkbox" value="${i}" ${S.acts.includes(i)?"checked":""}>${a[0]} <span style="margin-left:auto;font-size:14px;color:var(--gray)">자료 ${a[1]}</span></label>`).join("")}</div>
+    <button class="coachbtn" data-b="2">🤖 코치 점검</button><div class="coach" id="c2"></div></div>
+
+  <div class="box4" id="b3"><h3><span class="k" style="background:#C0641B">3</span>사용한 힘 <span class="pass" id="p3"></span></h3>
+    <div class="hint">원하는 것을 얻으려고 어떤 힘을 썼나요? <b>여러 개</b> 골라도 돼요.</div>
+    <div class="chips" id="pw">${POWERS.map(p=>`<button class="tg ${S.power.includes(p)?'on':''}" data-p="${p}">${p} <span style="font-weight:400;font-size:14px">(${POWER_DESC[p]})</span></button>`).join("")}</div>
+    <div class="frame">까닭: 자료 <select id="pd"><option value="">번호</option>${[1,2,3].map(n=>`<option ${S.pDoc==n?"selected":""}>${n}</option>`).join("")}</select>에서
+      <input type="text" id="pwy" value="${esc(S.pWhy)}" placeholder="무엇을 했는지"> 때문이다.</div>
+    <button class="coachbtn" data-b="3">🤖 코치 점검</button><div class="coach" id="c3"></div></div>
+
+  <div class="box4" id="b4"><h3><span class="k" style="background:#7B3FB0">4</span>우리 판단 <span class="pass" id="p4"></span></h3>
+    <div class="hint">${jo(g.name,"은","는")} 다른 주체와 어떤 관계일까요? 상대를 하나 골라요.</div>
+    <div class="frame"><select id="jt"><option value="">상대 고르기</option>${others.map(i=>`<option value="${i}" ${S.jT==i?"selected":""}>${G[i].name}</option>`).join("")}</select>와(과)
+      <select id="jr"><option value="">관계</option>${["경쟁","갈등","협력"].map(r=>`<option ${S.jR===r?"selected":""}>${r}</option>`).join("")}</select> 관계에 가깝다.</div>
+    <div class="frame" style="margin-top:6px">왜냐하면 <input type="text" id="jw" value="${esc(S.jWhy)}" placeholder="자료에서 찾은 근거"> 때문이다.</div>
+    <div class="hint" style="margin-top:6px">경쟁: 서로 더 많이 얻으려 함 · 갈등: 이익이 부딪침 · 협력: 함께 문제를 풀려 함</div>
+    <button class="coachbtn" data-b="4">🤖 코치 점검</button><div class="coach" id="c4"></div></div>
+
+  <button class="btn wide" id="nx">선생님 확인 받기 ✋</button>`;
+  let lastInput = $("#wa");
+  ["#wa","#wb"].forEach(id=>$(id).addEventListener("focus",e=>lastInput=e.target));
+  $$(".word").forEach(w=>w.onclick=()=>{ const t=w.textContent; lastInput.value = lastInput.value ? lastInput.value+", "+t : t; collect(); });
+  $$("#acts input").forEach(c=>c.onchange=()=>{ if($$("#acts input:checked").length>2){ c.checked=false; alert("가장 중요한 것 2개만 골라요."); } collect(); nextTurn(); });
+  $$("#pw .tg").forEach(b=>b.onclick=()=>{ b.classList.toggle("on"); collect(); nextTurn(); });
+  $$("#b1 input, #b3 input, #b3 select, #b4 input, #b4 select").forEach(e=>e.addEventListener("change",()=>{ collect(); }));
+  $$(".coachbtn").forEach(b=>b.onclick=()=>{ collect(); coach(+b.dataset.b); });
+  [1,2,3,4].forEach(n=>markPass(n));
+  $("#nx").onclick=()=>{
+    collect();
+    const need=[1,2,3,4].filter(n=>!S.ok[n]);
+    if(need.length){ alert("🤖 코치 점검을 통과하지 못한 칸: "+need.join(", ")+"번\n각 칸의 '코치 점검' 버튼을 눌러 보세요."); return; }
+    gate("② 우리 모둠 조사", cardHtml(false)+`<p class="sub" style="margin-top:10px">선생님 질문: "그렇게 판단한 근거는 몇 번 자료에 있나요?"</p>`, ()=>go(3));
+  };
+}
+function collect(){
+  if(!$("#wa")) return;
+  S.wantA=$("#wa").value.trim(); S.wantB=$("#wb").value.trim();
+  S.acts=$$("#acts input:checked").map(x=>+x.value);
+  S.power=$$("#pw .tg.on").map(x=>x.dataset.p);
+  S.pDoc=$("#pd").value; S.pWhy=$("#pwy").value.trim();
+  S.jT=$("#jt").value; S.jR=$("#jr").value; S.jWhy=$("#jw").value.trim();
+  save();
+}
+function markPass(n){ const p=$("#p"+n), b=$("#b"+n); if(!p) return; p.textContent=S.ok[n]?"✔ 점검 통과":""; b.classList.toggle("passed",!!S.ok[n]); }
+function showCoach(id, hard, soft, okMsg){
+  const el=$(id); let html="", cls="coach show";
+  if(hard.length){ html = hard.map(q=>`<div class="q">🤖 ${q}</div>`).join(""); cls+=" warn"; }
+  else if(soft.length){ html = soft.map(q=>`<div class="q">🤖 ${q}</div>`).join("") + `<div class="q" style="font-size:14px;color:var(--gray)">고쳤으면 다시 '코치 점검'을 눌러요. 고칠 필요가 없다고 생각하면 한 번 더 눌러 넘어가도 돼요.</div>`; cls+=" warn"; }
+  else html = `<div class="q">🤖 좋아요! ${okMsg}</div>`;
+  el.className=cls; el.innerHTML=html;
+}
+function coach(n){
+  const g=G[S.g]; const hard=[], soft=[]; S.tries[n]=(S.tries[n]||0)+1;
+  if(n===1){
+    if(!S.wantA||!S.wantB) hard.push("두 빈칸을 모두 채워 주세요. 막히면 낱말 상자를 눌러 보세요.");
+    else {
+      if(ACTION_RE.test(S.wantA+" "+S.wantB)) soft.push(`'~했다, ~하게 한다' 같은 말이 있어요. 이건 <b>한 일</b>일까요, <b>원하는 것</b>일까요? "그렇게 해서 무엇을 얻고 싶을까?"를 생각해 보세요.`);
+      if(S.wantA===S.wantB) soft.push("두 칸에 같은 말을 썼어요. 얻고 싶은 것과 지키고 싶은 것을 나누어 생각해 볼까요?");
+      if((g.type!=="국가") && COERCE_RE.test(S.wantA+S.wantB)) soft.push(`${jo(g.name,"이","가")} 다른 나라에 무언가를 <b>강제</b>할 수 있을까요? 퀴즈 라운드 2를 떠올려 보세요.`);
+    }
+    finish(n, hard, soft, "원하는 것을 '바라는 것'으로 잘 썼어요. 자료에 직접 나오지 않아도, 한 일을 보고 짐작한 거라면 충분해요.");
+  }
+  if(n===2){
+    if(S.acts.length!==2) hard.push("가장 중요한 것을 <b>2개</b> 골라 주세요.");
+    finish(n, hard, soft, "이 두 행동이 '원하는 것'과 이어지는지 짝에게 말로 설명해 보세요.");
+  }
+  if(n===3){
+    if(!S.power.length) hard.push("사용한 힘을 하나 이상 골라 주세요.");
+    if(!S.pDoc) hard.push("까닭이 나온 <b>자료 번호</b>를 골라 주세요.");
+    if(!S.pWhy || S.pWhy.length<4) hard.push("자료에서 무엇을 했는지 조금 더 써 주세요.");
+    const bad=BAD_POWER[S.g]||{}; S.power.forEach(p=>{ if(bad[p]) soft.push(bad[p]); });
+    if(S.power.length===4) soft.push("네 가지 힘을 모두 골랐어요. 정말 모두 썼나요? 가장 크게 쓴 힘을 다시 골라 보세요.");
+    finish(n, hard, soft, "고른 힘과 자료가 잘 이어져요.");
+  }
+  if(n===4){
+    if(S.jT==="") hard.push("관계를 생각할 <b>상대</b>를 골라 주세요.");
+    if(!S.jR) hard.push("경쟁, 갈등, 협력 가운데 하나를 골라 주세요.");
+    if(!S.jWhy || S.jWhy.length<5) hard.push("왜 그렇게 판단했는지 근거를 조금 더 써 주세요.");
+    if(S.jR==="협력" && /(반대|비판|막|금지|버려)/.test(S.jWhy)) soft.push("근거에 '반대, 비판, 막았다' 같은 말이 있어요. 그래도 <b>협력</b>일까요, <b>갈등</b>일까요?");
+    if(S.jR==="갈등" && /(함께|돕|도와|기부|지원|같이)/.test(S.jWhy)) soft.push("근거에 '함께, 도왔다' 같은 말이 있어요. 그래도 <b>갈등</b>일까요?");
+    if(S.jR==="경쟁" && !/(더|많이|싸|이익|돈|팔)/.test(S.jWhy)) soft.push("경쟁은 서로 <b>더 많이 얻으려는</b> 관계예요. 근거에 무엇을 두고 다투는지 드러나나요?");
+    finish(n, hard, soft, "상대와 관계, 근거가 모두 있어요. 회의에서 그대로 말하면 돼요.");
+  }
+}
+function finish(n, hard, soft, okMsg){
+  const pass = !hard.length && (!soft.length || S.tries[n]>=2 && S._lastSoft && S._lastSoft[n]===soft.join("|"));
+  S._lastSoft = S._lastSoft||{}; S._lastSoft[n]=soft.join("|");
+  if(pass && soft.length){ S.ok[n]=true; save(); markPass(n);
+    const el=$("#c"+n); el.className="coach show"; el.innerHTML=`<div class="q">🤖 알겠어요. 그렇게 생각한 까닭을 선생님께 말로 설명할 수 있게 준비해 두세요.</div>`; return; }
+  S.ok[n] = !hard.length && !soft.length; save(); markPass(n);
+  showCoach("#c"+n, hard, soft, okMsg);
+}
+function cardHtml(withSpeech){
+  const g=G[S.g];
+  return `<div class="res"><div class="who" style="color:${g.color}">${S.g+1}모둠 · ${g.name} <span style="font-size:15px">(${g.type})</span></div><div style="font-size:15px;color:var(--gray)">👥 ${esc(S.pair)}</div>
+  <table>
+   <tr><td>1 원하는 것</td><td>${esc(jo(S.wantA,'을','를'))} 얻고 싶고, ${esc(jo(S.wantB,'을','를'))} 지키고 싶다.</td></tr>
+   <tr><td>2 한 일</td><td>${S.acts.map(i=>"· "+g.acts[i][0]+` (자료 ${g.acts[i][1]})`).join("<br>")}</td></tr>
+   <tr><td>3 사용한 힘</td><td>${S.power.join(", ")}<br><span style="color:var(--gray)">자료 ${esc(S.pDoc)}에서 ${esc(S.pWhy)} 때문이다.</span></td></tr>
+   <tr><td>4 우리 판단</td><td><b>${S.jT!==""?jo(G[+S.jT].name,'과','와'):""}</b> <b>${esc(S.jR)}</b> 관계<br><span style="color:var(--gray)">왜냐하면 ${esc(S.jWhy)} 때문이다.</span></td></tr>
+   ${withSpeech?`<tr><td>회의 발언</td><td>${esc(speechText())}</td></tr>`:""}
+  </table></div>`;
+}
+
+/* ===================== 3 발언문 ===================== */
+const EX = {
+ consumer:"우리는 옷을 사고 버리는 소비자입니다. 우리는 싸고 유행하는 옷을 얻고 싶고, 깨끗한 환경을 지키고 싶습니다. 그래서 우리는 헌 옷을 의류 수거함에 넣었습니다. 또 옷 교환 행사에 참여했습니다. <b>패스트 패션 기업</b>에게 <b>수거한 옷이 어디로 가는지 알려 달라고</b> 요구합니다.",
+ ngo:"우리는 그린피스입니다. 우리는 사람들의 관심을 얻고 싶고, 가나의 깨끗한 환경을 지키고 싶습니다. 그래서 우리는 가나 현지를 조사해 보고서를 냈습니다. 또 섬유 쓰레기를 독일로 되돌려 보내는 캠페인을 했습니다. <b>가나 정부</b>에게 <b>수입하는 옷의 품질 기준을 만들라고</b> 요구합니다."
+};
+function speechText(){
+  const g=G[S.g];
+  return `우리는 ${g.name}입니다. ${S.s2} ${S.s3} ${S.tgt!==""?G[+S.tgt].name+"에게":""} ${S.req} 요구합니다.`.replace(/\s+/g," ").trim();
+}
+function speech(){
+  const g=G[S.g];
+  if(!S.s2) S.s2 = `우리는 ${jo(S.wantA,'을','를')} 얻고 싶고, ${jo(S.wantB,'을','를')} 지키고 싶습니다.`;
+  if(!S.s3) S.s3 = `그래서 우리는 ${g.acts[S.acts[0]][0].replace(/다$/,"습니다.").replace(/었습니다\.$/,"었습니다.")} 또 ${g.acts[S.acts[1]][0].replace(/다$/,"습니다.")}`;
+  const others=G.map((x,i)=>i).filter(i=>i!==S.g);
+  app().innerHTML = `${header()}
+  <h2>③ 회의 발언문 만들기</h2>
+  <p class="sub">회의는 <b>다른 주체에게 요구하는 자리</b>예요. 조사 카드로 앞부분을 채워 두었어요. 어색한 곳을 고치고, 마지막 <b>요구</b>를 완성해요.</p>
+  <div class="box4">
+    <div class="frame"><b>①</b> 우리는 ${g.name}입니다.</div>
+    <div class="frame"><b>②</b> <input type="text" id="s2" value="${esc(S.s2)}"></div>
+    <div class="frame"><b>③</b> <input type="text" id="s3" value="${esc(S.s3)}"></div>
+    <div class="frame"><b>④</b> <select id="tg"><option value="">누구</option>${others.map(i=>`<option value="${i}" ${S.tgt==i?"selected":""}>${G[i].name}</option>`).join("")}</select>에게
+      <input type="text" id="rq" value="${esc(S.req)}" placeholder="무엇을 하라고 (예: ~을 만들라고)"> 요구합니다.</div>
+    <button class="coachbtn" id="cb">🤖 발언 점검</button><div class="coach" id="c5"></div>
+  </div>
+  <div class="example"><b>참고: 다른 주체의 예시 발언</b><br>${S.g===5?EX.ngo:EX.consumer}</div>
+  <div class="talk">💬 다 고치면 짝에게 <b>소리 내어 한 번</b> 읽어 주세요. 40초 안에 끝나면 좋아요.</div>
+  <button class="btn wide" id="nx">발언문 완성 ▶</button>`;
+  const col=()=>{ S.s2=$("#s2").value.trim(); S.s3=$("#s3").value.trim(); S.tgt=$("#tg").value; S.req=$("#rq").value.trim(); save(); };
+  $$("#s2,#s3,#rq,#tg").forEach(e=>e.addEventListener("change",col));
+  $("#cb").onclick=()=>{ col(); coachSpeech(); };
+  markPass5();
+  $("#nx").onclick=()=>{ col(); if(!S.ok[5]){ alert("🤖 '발언 점검'을 먼저 통과해 주세요."); return; } go(4); };
+}
+function markPass5(){ /* 표시는 코치 상자에서 */ }
+function coachSpeech(){
+  const hard=[], soft=[]; S.tries[5]=(S.tries[5]||0)+1;
+  if(S.s2.length<8||S.s3.length<8) hard.push("②와 ③ 문장을 완성해 주세요.");
+  if(S.tgt==="") hard.push("요구할 <b>상대</b>를 골라 주세요. 회의에서는 누군가에게 요구해야 해요.");
+  if(!S.req || S.req.length<4) hard.push("상대에게 <b>무엇을</b> 하라고 요구하는지 써 주세요.");
+  if(S.tgt!==""){
+    const t=+S.tgt;
+    if(t===5 && /(법|규칙|금지|제도|협약)/.test(S.req)) soft.push("소비자 한 사람이 법이나 제도를 만들 수 있을까요? 소비자가 <b>할 수 있는 일</b>(사는 것, 버리는 것, 바꿔 입는 것)을 요구해 보세요.");
+    if(t===3 && COERCE_RE.test(S.req)) soft.push("국제기구가 나라나 기업에 강제로 벌을 줄 수 있을까요? <b>기준이나 약속을 만들어 달라</b>처럼 할 수 있는 일을 요구해 보세요.");
+    if(t===4 && /(법|금지|처벌|제도)/.test(S.req)) soft.push("그린피스가 법을 만들거나 금지할 수 있을까요? 그린피스는 <b>조사하고 알리는</b> 주체예요.");
+    if(t===2 && /(법을 만들|금지|처벌)/.test(S.req)) soft.push("기업이 법을 만들 수 있을까요? 기업이 할 수 있는 일(만드는 양, 수거, 비용 내기)을 요구해 보세요.");
+  }
+  if(/(우리는 우리)/.test(S.s2)) soft.push("② 문장에 '우리는'이 두 번 들어갔어요. 자연스럽게 고쳐 볼까요?");
+  const pass = !hard.length && (!soft.length || (S.tries[5]>=2 && S._ls5===soft.join("|")));
+  S._ls5=soft.join("|");
+  S.ok[5]=pass; save();
+  const el=$("#c5");
+  if(hard.length||(!pass&&soft.length)) { showCoach("#c5", hard, soft, ""); }
+  else { el.className="coach show"; el.innerHTML=`<div class="q">🤖 좋아요! 요구할 상대와 내용이 분명해요. 상대가 <b>실제로 들어줄 수 있는</b> 요구인지 한 번 더 생각해 보고 완성하세요.</div>`; }
+}
+
+/* ===================== 4 모둠 발언 정하기 + 캡처 ===================== */
+function finalStep(){
+  const g=G[S.g];
+  if(!S.final) S.final = speechText();
+  app().innerHTML = `${header()}
+  <h2>④ 우리 모둠 발언 하나로 정하기</h2>
+  <div class="talk">💬 같은 모둠의 다른 짝과 발언문을 <b>비교</b>해요. 더 좋은 것을 고르거나 두 개를 합쳐, 모둠 발언문을 <b>하나</b>로 만들어요. 그리고 다음 시간에 <b>발언할 사람</b>을 정해요.</div>
+  <textarea id="fin" rows="6">${esc(S.final)}</textarea>
+  <div class="frame" style="margin-top:8px">발언할 사람 학번: <input type="text" id="spk" value="${esc(S.speaker)}" inputmode="numeric" maxlength="4" style="max-width:160px"></div>
+  <button class="btn wide" id="nx">완성하고 캡처 화면 보기 📸</button>`;
+  $("#nx").onclick=()=>{ S.final=$("#fin").value.trim(); S.speaker=$("#spk").value.trim();
+    if(S.final.length<20){ alert("모둠 발언문을 완성해 주세요."); return; } save(); result(); };
+}
+function result(){
+  band("📸 캡처해서 패들렛에 올리기", "#7B3FB0");
+  app().innerHTML = `<h2>7차시 결과</h2>${cardHtml(false)}
+  <div class="res" style="margin-top:12px;border-color:var(--navy)"><div class="who" style="font-size:19px">🗣️ 모둠 발언문 ${S.speaker?`(발언: ${esc(S.speaker)})`:""}</div>
+   <p style="font-size:17px;line-height:1.8;margin:8px 0 0">${esc(S.final).replace(/\n/g,"<br>")}</p></div>
+  <div class="cam">📸 이 화면을 캡처해서 패들렛에 올려 주세요.</div>
+  <p class="sub" style="margin-top:12px">💾 이 내용은 <b>이 디벗</b>에 저장돼요. 다음 시간에 이 디벗으로 다시 열고 <b>이어 하기</b>를 누르면 발언문을 볼 수 있어요.</p>
+  <div class="box4" style="border-color:#0F766E"><h3>⏱️ 먼저 끝났나요?</h3>
+   ${REVIEW_URL ? `<p class="sub">1~6차시 복습 퀴즈를 <b>각자</b> 풀어 보세요.</p><a class="btn" href="${REVIEW_URL}" target="_blank" style="text-decoration:none">복습 퀴즈 열기</a>` : `<p class="sub">선생님이 알려 주는 <b>1~6차시 복습 퀴즈</b>를 각자 풀어 보세요.</p>`}</div>
+  <div class="row"><button class="btn ghost" id="bk">◀ 발언문 고치기</button></div>`;
+  $("#bk").onclick=()=>go(4);
+}
+
+/* ===================== 교사용 ===================== */
+function teacher(){
+  band("교사용 안내", "#1B2A4A");
+  app().innerHTML = `
+  <h2>교사용 안내 · 7차시</h2>
+  <p class="sub">선생님 확인 코드: <b class="hl">${TEACHER_CODE}</b> · 복습 퀴즈 주소: ${REVIEW_URL?`<a href="${REVIEW_URL}" target="_blank">연결됨</a>`:"<b>비어 있음</b> (파일 맨 위 REVIEW_URL에 구글 폼 주소를 붙여 넣으세요)"}<br>
+  성취기준: [9사(일사)11-01] 국제 사회의 특성과 행위 주체, [9사(일사)11-02] 국제 사회의 경쟁·갈등·협력</p>
+  <table class="tt">
+    <tr><th style="width:14%">시간</th><th>진행</th></tr>
+    <tr><td>4분</td><td>도입: "지난주에 버린 옷은 어디로 갔을까?" 6차시 호르무즈(나라끼리 힘으로 다툼)와 대비 → "국제 사회에는 나라만 있을까?"</td></tr>
+    <tr><td>5분</td><td>① 행위 주체 퀴즈 (사례→유형, 유형→힘, O/X)</td></tr>
+    <tr><td>20분</td><td>② 종이 읽기 자료 + 조사 카드 네 칸 + 🤖 코치 → ✋ 선생님 확인 (코드)</td></tr>
+    <tr><td>8분</td><td>③ 발언문(요구 문장) + 🤖 발언 점검</td></tr>
+    <tr><td>6분</td><td>④ 같은 모둠 두 짝이 발언문 하나로 합치기, 발언자 정하기 → 캡처, 패들렛 제출</td></tr>
+    <tr><td>남는 시간</td><td>먼저 끝난 학생: 1~6차시 복습 퀴즈(구글 폼, 개인)</td></tr>
+  </table>
+  <p class="sub"><b>🤖 코치가 하는 일 (규칙 기반, 외부 AI 아님)</b><br>
+  · 빈칸, 자료 번호, 상대 주체가 빠졌는지 확인 (통과 필수)<br>
+  · '원하는 것'에 행동 표현(~했다, ~하게 한다)이 있으면 질문 / 주체에 어울리지 않는 힘(예: 그린피스의 군사력·국제 규칙)을 고르면 질문<br>
+  · 판단 근거와 관계가 어긋나면(협력인데 '반대, 비판') 질문 / 요구 상대가 할 수 없는 요구(소비자에게 법 만들기)면 질문<br>
+  · 질문형 피드백은 학생이 같은 내용으로 두 번 점검을 누르면 통과됩니다. <b>내용의 옳고 그름은 선생님 확인 관문에서 봐 주세요.</b></p>
+  <p class="sub"><b>모둠별로 예상되는 답 (토의 출발점)</b></p>
+  <table class="tt">
+   <tr><th>모둠</th><th>원하는 것 (예)</th><th>힘</th><th>관계 (예)</th></tr>
+   <tr><td>대한민국 정부</td><td>폐기물 처리 부담 줄이기 / 국가 이미지, 환경</td><td>국제 규칙(제도), 경제력</td><td>가나 정부와 갈등 가능 · 기업과 협력(제도)</td></tr>
+   <tr><td>가나 정부</td><td>깨끗한 환경, 주민 건강 / 상인들의 생계</td><td>국제 규칙(새 규칙), 외교</td><td>기업·수출국과 갈등</td></tr>
+   <tr><td>패스트 패션 기업</td><td>이익, 좋은 이미지 / 싼 생산</td><td>경제력</td><td>다른 기업과 경쟁 · 그린피스와 갈등</td></tr>
+   <tr><td>국제기구</td><td>국제 규칙, 개발 도상국 보호</td><td>국제 규칙, 외교 (강제력 약함)</td><td>나라들과 협력 · 결정이 느림(한계)</td></tr>
+   <tr><td>그린피스</td><td>깨끗한 환경, 기업 책임</td><td>외교(요구·캠페인)</td><td>기업과 갈등 · 가나 주민과 협력</td></tr>
+   <tr><td>소비자</td><td>싸고 유행하는 옷 / 환경</td><td>경제력(사는 선택)</td><td>기업과 경쟁·협력 · 의식 변화</td></tr>
+  </table>
+  <p class="sub"><b>8차시 연결</b>: 디벗 덮고 회의(모둠당 40초 발언 → 요구 받은 주체가 짧게 응답) · 회의 기록지 → "국제 사회가 한국에 헌 옷을 그만 보내라고 강제할 수 있을까?" → 호르무즈와 비교해 국제 사회의 특성 일반화 → 독도로 개인 과제</p>
+  <button class="btn wide" onclick="go(0)">처음 화면으로</button>`;
+}
+
+go(0);
+</script>
+
+</body>
+</html>
