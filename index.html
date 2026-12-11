@@ -149,11 +149,20 @@ details.docs summary{font-weight:800;font-size:17px;cursor:pointer;padding:4px 0
 .res td:first-child{width:22%;font-weight:800;background:#F6F3FC}
 .cam{background:#FFF4D6;border:2px dashed #E0A800;border-radius:12px;padding:10px 14px;font-size:17px;font-weight:800;margin-top:12px;text-align:center}
 .example{background:#F8FAFC;border:2px dashed #94A3B8;border-radius:14px;padding:10px 14px;font-size:16px;line-height:1.7;margin:10px 0}
+.wsb{display:inline-block;background:#FFF4D6;border:2px solid #E0A800;color:#7A5200;border-radius:16px;padding:4px 12px;font-weight:800;font-size:15px}
+.wsb.rest{background:#F1F2F6;border-color:#CBD5E1;color:#6B7280}
+.wsmap{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 10px;align-items:center;font-size:16.5px;margin:8px 0}
+.wsmap .a{background:var(--lblue);border-radius:10px;padding:8px 10px;font-weight:700}
+.wsmap .w{background:#FFF4D6;border-radius:10px;padding:8px 10px;font-weight:800;color:#7A5200}
+.paper{background:#fff;border:2px solid #9CA3AF;border-radius:6px;padding:14px 16px;font-size:17px;line-height:2.1;box-shadow:3px 3px 0 #E5E7EB}
+.paper .fill{border-bottom:2px solid #9CA3AF;padding:0 6px;color:#C2410C;font-weight:800}
+.paper .hd{font-weight:800;color:var(--navy);margin-bottom:4px}
 .saved{background:var(--lblue);border:2px solid var(--blue);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:17px}
 </style>
 <div class="wrap"><div class="band" id="band"></div>
   <div class="top">
     <span class="tag">7차시 · 국제 사회의 행위 주체</span>
+    <span class="wsb" id="wsb" style="display:none"></span>
     <div class="steps" id="steps"></div>
   </div>
   <div id="app" class="card"></div>
@@ -174,8 +183,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const app = () => $("#app");
 const esc = t => String(t||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function save(){ try{ S.step=step; localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ return null; } }
+function save(){ try{ S.step=step; S.t=Date.now(); localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const v=JSON.parse(localStorage.getItem(KEY)||"null"); if(v && (!v.t || Date.now()-v.t > 60*60*1000)){ localStorage.removeItem(KEY); return null; } return v; }catch(e){ return null; } }
 function jo(w, a, b){ const s=String(w||"").trim(); const c=s.charCodeAt(s.length-1);
   if(c>=0xAC00 && c<=0xD7A3) return s + (((c-0xAC00)%28)>0 ? a : b); return s + a + "(" + b + ")"; }
 function who(){ return S.ids[S.turn % S.ids.length] }
@@ -187,7 +196,9 @@ function band(txt, color){ const b=$("#band"); b.textContent=txt; b.style.backgr
 function drawSteps(){
   $("#steps").innerHTML = STEPS.map((t,i)=>`<span class="st ${i===step?'on':i<step?'done':''}">${t}</span>`).join("");
   band(step===0 ? "7차시 · 헌 옷 국제 회의 준비" : `${STEPS[step]} 진행 중`, COLORS[step]);
+  wsBadge(["", "✏️ 퀴즈가 끝나면 학습지 ①", "📄 학습지는 잠깐 쉬어요", "📄 학습지는 잠깐 쉬어요", "✏️ 곧 학습지 ②·③"][step], step===2||step===3);
 }
+function wsBadge(t, rest){ const b=$("#wsb"); if(!b) return; if(!t){ b.style.display="none"; return; } b.style.display="inline-block"; b.textContent=t; b.className="wsb"+(rest?" rest":""); }
 function go(n){ step=n; if(n>0) save(); drawSteps(); [start,quiz,research,speech,finalStep][n](); window.scrollTo(0,0); }
 function gate(title, summaryHtml, next){
   band("✋ 선생님 확인 기다리는 중", "#E0533D");
@@ -222,27 +233,27 @@ const G = [
   docs:["매주 약 1,500만 벌의 중고 옷이 들어오고 약 40%가 버려진다는 추정이 있어요. 2023년 수입한 중고 옷 14만 톤 가운데 약 5만 4천 톤은 유럽에서 왔어요.",
         "하지만 수입을 모두 막기는 어려워요. 중고 옷 거래로 약 250만 명이 먹고산다며 수입 금지에 반대하는 목소리도 있어요.",
         "2026년 3월 가나 환경보호청은 해외 패션 브랜드와 수입업자가 옷이 팔리고 버려진 뒤까지 책임지게 하는 새 규칙을 만들고 있다고 밝혔어요."],
-  acts:[["많은 양의 중고 옷을 수입했다",1],["먹고사는 사람들 때문에 수입을 모두 막지는 않았다",2],["해외 브랜드와 수입업자가 책임지게 하는 새 규칙을 준비했다",3],["입을 수 없는 옷의 수입을 줄이려 했다",3]]},
+  acts:[["많은 양의 중고 옷을 수입했다",1],["생계를 생각해 수입 전체 금지는 보류했다",2],["해외 브랜드와 수입업자가 책임지게 하는 새 규칙을 준비했다",3],["입을 수 없는 옷의 수입을 줄이려 했다",3]]},
  {name:"패스트 패션 기업", type:"다국적 기업", color:"#4B5563", sub:"유행하는 옷을 빠르고 싸게 만들어 세계에 파는 기업",
   docs:["쉬인, 테무, 자라, H&M 같은 브랜드는 매주 수백 개의 새 디자인을 내놓아요.",
         "여러 기업이 매장에 헌 옷 수거함을 두고 재활용을 약속했지만, 옷 21벌을 맡기고 추적해 보니 다시 입게 된 옷은 5벌뿐이었어요. H&M에 맡긴 치마는 아프리카 말리의 빈 땅에 버려진 것으로 보였어요.",
         "가나에서 버려진 옷 201벌을 조사했더니 프라이마크, 막스 앤 스펜서, H&M 같은 브랜드가 나왔어요. 쉬인은 가나의 비영리 단체에 1,500만 달러 기부를 발표했지만, 그린피스는 '보여 주기 기부'라고 비판했어요."],
-  acts:[["매주 수백 개의 새 디자인을 내놓았다",1],["매장에 헌 옷 수거함을 두고 재활용을 약속했다",2],["맡긴 옷 일부가 아프리카에 버려졌다",2],["가나의 단체에 기부를 발표했다",3]]},
+  acts:[["매주 수백 개의 새 디자인을 출시했다",1],["매장에 헌 옷 수거함을 두고 재활용을 약속했다",2],["수거한 옷이 어디로 가는지 제대로 관리하지 못했다",2],["가나의 단체에 기부를 발표했다",3]]},
  {name:"바젤 협약·유엔 환경 계획·유럽 연합", type:"정부 간 국제기구", color:"#7B3FB0", sub:"여러 나라 정부가 모여 약속을 만드는 기구",
   docs:["바젤 협약(1989년)은 유해 폐기물이 나라 사이를 오가는 것을 규제하는 약속이에요. 하지만 헌 옷 같은 섬유 폐기물은 아직 엄격한 규제 대상이 아니에요. 옷 생산량은 15년 동안 두 배로 늘었어요.",
         "바젤 협약 총회는 2025년 처음으로 헌 옷 문제를 다루었어요. 2026년 회의에서도 규칙을 바로 바꾸지 않고, 다음 총회에 올릴 방안만 정리했어요.",
         "유럽 연합 의회는 2025년 9월, 유럽에서 옷을 파는 모든 기업이 헌 옷을 모으고 재활용하는 비용을 내도록 하는 법을 통과시켰어요. 패스트 패션 기업에는 더 많이 내게 할 수 있어요."],
-  acts:[["유해 폐기물 이동을 규제하는 협약을 만들었다",1],["2025년 처음으로 헌 옷 문제를 논의했다",2],["다음 총회에 올릴 방안을 정리했다",2],["기업이 재활용 비용을 내게 하는 법을 만들었다(EU)",3]]},
+  acts:[["유해 폐기물 이동을 규제하는 협약을 체결했다",1],["2025년 처음으로 헌 옷 문제를 논의했다",2],["다음 총회에 올릴 방안을 정리했다",2],["기업이 재활용 비용을 내게 하는 법을 제정했다(EU)",3]]},
  {name:"그린피스", type:"국제 비정부 기구", color:"#23784A", sub:"여러 나라 시민이 모여 만든 환경 단체",
   docs:["2024년 가나를 조사한 보고서에서, 매주 약 1,500만 벌이 들어오지만 거의 절반은 팔 수 없고, 태우거나 버려 공기와 흙과 물이 오염된다고 밝혔어요. 조사한 옷의 약 90%가 플라스틱 섬유였어요.",
         "'보낸 사람에게 돌려보내기' 캠페인으로 섬유 쓰레기를 컨테이너에 실어 독일로 되돌려 보냈어요.",
         "2026년 10월 가나 정부에 '죽은 쓰레기' 옷의 수입 금지를 요구했어요. 다만 중고 옷 수입 전체를 막자는 것은 아니라며, 수입 옷의 품질 기준을 만들라고 했어요."],
-  acts:[["가나 현지를 조사해 보고서를 냈다",1],["섬유 쓰레기를 독일로 되돌려 보내는 캠페인을 했다",2],["가나 정부에 '죽은 쓰레기' 옷 수입 금지를 요구했다",3],["수입 옷의 품질 기준을 만들라고 했다",3]]},
+  acts:[["가나 현지를 조사해 보고서를 발표했다",1],["섬유 쓰레기를 독일로 되돌려 보내는 캠페인을 했다",2],["가나 정부에 '죽은 쓰레기' 옷 수입 금지를 요구했다",3],["수입 옷의 품질 기준을 만들라고 했다",3]]},
  {name:"옷을 사고 버리는 소비자", type:"개인", color:"#B45309", sub:"우리처럼 옷을 사고 입고 버리는 사람들",
   docs:["광고는 사람들이 필요한 것보다 더 많은 옷을 사도록 이끌어요. 한 조사에서 사 놓고 입지 않는 옷이 평균 21%였어요.",
         "많은 사람이 의류 수거함에 넣은 옷이 다시 입히거나 재활용될 것이라고 생각하지만, 실제로는 대부분 태워지거나 묻힌다는 지적이 있어요.",
         "안 입는 옷을 1대1로 바꾸는 '21% 파티'에서 지난해 3,436점의 옷이 새 주인을 찾았어요."],
-  acts:[["필요보다 많은 옷을 샀다",1],["사 놓고 입지 않는 옷이 많았다",1],["헌 옷을 의류 수거함에 넣었다",2],["옷 교환 행사에 참여해 옷을 바꿔 입었다",3]]}
+  acts:[["필요보다 많은 옷을 구매했다",1],["산 옷의 21%를 입지 않고 방치했다",1],["헌 옷을 의류 수거함에 배출했다",2],["옷 교환 행사에 참여했다",3]]}
 ];
 const POWERS = ["군사력","경제력","외교","국제 규칙"];
 const POWER_DESC = {"군사력":"무기·군대","경제력":"돈·무역·사고파는 선택","외교":"대화·협상·요구","국제 규칙":"법·협약·결의"};
@@ -260,7 +271,7 @@ const COERCE_RE = /(강제|처벌|벌금|벌을|당장 금지|금지시)/;
 function start(){
   const sv = load();
   app().innerHTML = `
-  ${sv && sv.ids && sv.ids.length && sv.g>=0 ? `<div class="saved">💾 이 디벗에 저장된 기록이 있어요: <b>${esc(sv.ids.join(" · "))}</b>, ${sv.g+1}모둠 ${esc(G[sv.g].name)}
+  ${sv && sv.ids && sv.ids.length && sv.g>=0 ? `<div class="saved">💾 이 디벗에 방금 작성하던 기록이 있어요: <b>${esc(sv.ids.join(" · "))}</b>, ${sv.g+1}모둠 ${esc(G[sv.g].name)}
      <div class="row" style="margin-top:8px"><button class="btn" id="resume" style="flex:1">이어 하기</button><button class="btn ghost" id="fresh">새로 시작</button></div></div>` : ""}
   <h1>헌 옷은 <span class="hl">누구의</span> 문제일까?</h1>
   <p class="sub">다음 시간에 <b>헌 옷 국제 회의</b>가 열려요. 오늘은 우리 모둠이 맡은 주체가 되어 <b>조사하고 발언문</b>을 만들어요. 디벗 한 대로 함께 해요.</p>
@@ -271,6 +282,12 @@ function start(){
     <input type="text" id="nd" placeholder="학번 4 (예: 3218)" inputmode="numeric" maxlength="4" style="flex:1;min-width:130px">
   </div>
   <p class="sub" style="font-size:14px;color:var(--gray);margin-top:6px">※ 함께 하는 사람 수만큼 칸을 채우세요. (1~4명) 빈칸은 그대로 두면 돼요.</p>
+  <div class="box4" style="border-color:#E0A800;background:#FFFBEB"><h3>📄 오늘은 <span class="hl">디벗</span>과 <span class="hl">학습지</span>를 함께 써요</h3>
+    <div class="hint">디벗은 <b>생각하고 점검하는 곳</b>, 학습지는 <b>남기는 곳</b>이에요. 다음 시간 회의는 디벗 없이 <b>학습지만</b> 들고 해요!</div>
+    <div class="wsmap"><div class="a">① 행위 주체 퀴즈</div><div>→</div><div class="w">✏️ 학습지 ①</div>
+      <div class="a">②~④ 조사 · 발언문</div><div>→</div><div class="w">✏️ 학습지 ②</div>
+      <div class="a">마지막 · 요구 예상하기</div><div>→</div><div class="w">✏️ 학습지 ③</div></div>
+    <label class="check" style="margin-top:6px"><input type="checkbox" id="gotws"> 학습지를 받았고, 학번과 이름을 썼어요</label></div>
   <p class="sub" style="margin-top:14px"><b>우리 모둠</b>을 고르세요. (종이 읽기 자료의 번호)</p>
   <div class="chips" id="gsel">${G.map((g,i)=>`<button class="tg" data-i="${i}">${i+1}모둠 ${g.name}</button>`).join("")}</div>
   <button class="btn wide" id="go">시작하기</button>
@@ -284,6 +301,7 @@ function start(){
     if(!ids.length || ids.some(v=>!/^\d{4}$/.test(v))){ alert("학번을 4자리 숫자로 써 주세요. (예: 3215)"); return; }
     if(new Set(ids).size !== ids.length){ alert("같은 학번이 있어요. 다시 확인해 주세요."); return; }
     if(gi<0){ alert("우리 모둠을 골라 주세요."); return; }
+    if(!$("#gotws").checked){ alert("학습지를 먼저 받아 학번과 이름을 쓰고, 체크해 주세요."); return; }
     if(ids.length===1 && !confirm("혼자 진행할까요? 가능하면 다른 짝과 3명이 함께 하는 것이 좋아요.")) return;
     S = {ids, pair:ids.join(" · "), turn:0, g:gi, quiz:0, wantA:"", wantB:"", acts:[], power:[], pDoc:"", pWhy:"", jT:"", jR:"", jWhy:"", s2:"", s3:"", tgt:"", req:"", ok:{}, tries:{}, speaker:"", final:"", step:1};
     go(1);
@@ -338,7 +356,7 @@ function quiz(){
       $("#f3").className="fb ok"; $("#f3").innerHTML="<b>맞아요!</b> 국제 연합은 여러 나라가 모인 기구일 뿐, 나라들 위에 있는 정부가 아니에요. 그렇다면 헌 옷 문제는 <b>누가, 어떻게</b> 풀 수 있을까요? 오늘의 질문이에요."; $("#nx").classList.remove("hidden"); }
     else { b.classList.add("no"); $("#f3").className="fb no"; $("#f3").innerHTML="라운드 2를 다시 보세요. 국제기구는 강제하는 힘이 강할까요, 약할까요?"; }
   });
-  $("#nx").onclick=()=>go(2);
+  $("#nx").onclick=()=>ws1();
 }
 
 /* ===================== 2 우리 모둠 조사 ===================== */
@@ -470,12 +488,12 @@ function cardHtml(withSpeech){
 
 /* ===================== 3 발언문 ===================== */
 const EX = {
- consumer:"우리는 옷을 사고 버리는 소비자입니다. 우리는 싸고 유행하는 옷을 얻고 싶고, 깨끗한 환경을 지키고 싶습니다. 그래서 우리는 헌 옷을 의류 수거함에 넣었습니다. 또 옷 교환 행사에 참여했습니다. <b>패스트 패션 기업</b>에게 <b>수거한 옷이 어디로 가는지 알려 달라고</b> 요구합니다.",
- ngo:"우리는 그린피스입니다. 우리는 사람들의 관심을 얻고 싶고, 가나의 깨끗한 환경을 지키고 싶습니다. 그래서 우리는 가나 현지를 조사해 보고서를 냈습니다. 또 섬유 쓰레기를 독일로 되돌려 보내는 캠페인을 했습니다. <b>가나 정부</b>에게 <b>수입하는 옷의 품질 기준을 만들라고</b> 요구합니다."
+ consumer:"우리는 옷을 사고 버리는 소비자입니다. 우리는 싸고 유행하는 옷을 얻고 싶고, 깨끗한 환경을 지키고 싶습니다. 그래서 우리는 헌 옷을 의류 수거함에 넣었습니다. 또 옷 교환 행사에 참여했습니다. <b>패스트 패션 기업</b>에게 <b>수거한 옷이 어디로 가는지 알려 주는 것</b>을 요구합니다.",
+ ngo:"우리는 그린피스입니다. 우리는 사람들의 관심을 얻고 싶고, 가나의 깨끗한 환경을 지키고 싶습니다. 그래서 우리는 가나 현지를 조사해 보고서를 냈습니다. 또 섬유 쓰레기를 독일로 되돌려 보내는 캠페인을 했습니다. <b>가나 정부</b>에게 <b>수입하는 옷의 품질 기준을 만드는 것</b>을 요구합니다."
 };
 function speechText(){
   const g=G[S.g];
-  return `우리는 ${g.name}입니다. ${S.s2} ${S.s3} ${S.tgt!==""?G[+S.tgt].name+"에게":""} ${S.req} 요구합니다.`.replace(/\s+/g," ").trim();
+  return `우리는 ${g.name}입니다. ${S.s2} ${S.s3} ${S.tgt!==""?G[+S.tgt].name+"에게":""} ${S.req?jo(S.req,"을","를"):""} 요구합니다.`.replace(/\s+/g," ").trim();
 }
 function speech(){
   const g=G[S.g];
@@ -490,7 +508,7 @@ function speech(){
     <div class="frame"><b>②</b> <input type="text" id="s2" value="${esc(S.s2)}"></div>
     <div class="frame"><b>③</b> <input type="text" id="s3" value="${esc(S.s3)}"></div>
     <div class="frame"><b>④</b> <select id="tg"><option value="">누구</option>${others.map(i=>`<option value="${i}" ${S.tgt==i?"selected":""}>${G[i].name}</option>`).join("")}</select>에게
-      <input type="text" id="rq" value="${esc(S.req)}" placeholder="무엇을 하라고 (예: ~을 만들라고)"> 요구합니다.</div>
+      <input type="text" id="rq" value="${esc(S.req)}" placeholder="무엇을 (예: 품질 기준을 만드는 것)">을(를) 요구합니다.</div>
     <button class="coachbtn" id="cb">🤖 발언 점검</button><div class="coach" id="c5"></div>
   </div>
   <div class="example"><b>참고: 다른 주체의 예시 발언</b><br>${S.g===5?EX.ngo:EX.consumer}</div>
@@ -524,30 +542,140 @@ function coachSpeech(){
   else { el.className="coach show"; el.innerHTML=`<div class="q">🤖 좋아요! 요구할 상대와 내용이 분명해요. 상대가 <b>실제로 들어줄 수 있는</b> 요구인지 한 번 더 생각해 보고 완성하세요.</div>`; }
 }
 
-/* ===================== 4 모둠 발언 정하기 + 캡처 ===================== */
+/* ===================== 학습지 ① 멈춤 ===================== */
+function ws1(){
+  band("✏️ 지금 학습지 ①을 써요", "#E0A800"); wsBadge("✏️ 지금 학습지 ①");
+  const ex = S.g===4 ? {n:"옷을 사고 버리는 소비자", t:"개인"} : {n:"그린피스", t:"국제 비정부 기구"};
+  app().innerHTML = `
+  <div class="gate"><div class="hand">✏️</div><h2>잠깐! 학습지 ①을 써요</h2>
+    <p class="sub">퀴즈에서 알게 된 것을 <b>학습지 앞면 ①</b>에 남겨요. 아래는 <b>다른 주체</b>로 만든 예시예요.</p></div>
+  <div class="paper"><div class="hd">학습지 ① 예시 · ${ex.n}</div>
+    ${TYPES.map(t=>t===ex.t?`<b style="color:#C2410C">☑ ${t}</b>`:`☐ ${t}`).join(" &nbsp; ")}<br>
+    이 주체가 가진 가장 큰 힘은 <span class="fill">&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> 이다.</div>
+  <div class="talk" style="margin-top:12px">💬 이제 <b>우리 모둠 주체(${G[S.g].name})</b>로 학습지 ①을 각자 써요. '가장 큰 힘'은 퀴즈 라운드 2를 떠올려 보세요.</div>
+  <label class="check"><input type="checkbox" id="w1"> 학습지 ①을 각자 다 썼어요</label>
+  <button class="btn wide" id="nx">② 우리 모둠 조사로 ▶</button>`;
+  $("#nx").onclick=()=>{ if(!$("#w1").checked){ alert("학습지 ①을 먼저 쓰고 체크해 주세요."); return; } go(2); };
+}
+
+/* ===================== 4 모둠 발언 정하기 (학습지 ② 모양) ===================== */
+function stem(a){ return a.replace(/\(EU\)$/,"").replace(/했다$/,"").trim(); }
 function finalStep(){
   const g=G[S.g];
-  if(!S.final) S.final = speechText();
+  if(S.fA===undefined){ S.fA=S.wantA; S.fB=S.wantB;
+    S.fD = S.acts.length===2 ? `${stem(g.acts[S.acts[0]][0])}하고, ${stem(g.acts[S.acts[1]][0])}` : "";
+    S.fT=S.tgt; S.fR=S.req; }
+  const others=G.map((x,i)=>i).filter(i=>i!==S.g);
   app().innerHTML = `${header()}
   <h2>④ 우리 모둠 발언 하나로 정하기</h2>
-  <div class="talk">💬 같은 모둠의 다른 짝과 발언문을 <b>비교</b>해요. 더 좋은 것을 고르거나 두 개를 합쳐, 모둠 발언문을 <b>하나</b>로 만들어요. 그리고 다음 시간에 <b>발언할 사람</b>을 정해요.</div>
-  <textarea id="fin" rows="6">${esc(S.final)}</textarea>
-  <div class="frame" style="margin-top:8px">발언할 사람 학번: <input type="text" id="spk" value="${esc(S.speaker)}" inputmode="numeric" maxlength="4" style="max-width:160px"></div>
-  <button class="btn wide" id="nx">완성하고 캡처 화면 보기 📸</button>`;
-  $("#nx").onclick=()=>{ S.final=$("#fin").value.trim(); S.speaker=$("#spk").value.trim();
-    if(S.final.length<20){ alert("모둠 발언문을 완성해 주세요."); return; } save(); result(); };
+  <div class="talk">💬 같은 모둠의 다른 짝과 발언문을 <b>비교</b>해요. 더 좋은 것을 고르거나 합쳐서, 아래 칸을 <b>모둠 발언 하나</b>로 고쳐요. 이 칸은 <b>학습지 ②와 똑같은 모양</b>이에요.</div>
+  <div class="paper">
+    <div class="frame">우리는 <b>${g.name}</b>입니다.</div>
+    <div class="frame">우리는 <input type="text" id="fA" value="${esc(S.fA)}">을(를) 얻고 싶고,</div>
+    <div class="frame"><input type="text" id="fB" value="${esc(S.fB)}">을(를) 지키고 싶습니다.</div>
+    <div class="frame">그래서 우리는 <input type="text" id="fD" value="${esc(S.fD)}">했습니다.</div>
+    <div class="frame"><select id="fT"><option value="">누구</option>${others.map(i=>`<option value="${i}" ${S.fT==i?"selected":""}>${G[i].name}</option>`).join("")}</select>에게
+      <input type="text" id="fR" value="${esc(S.fR)}" placeholder="무엇을 (~하는 것)">을(를) 요구합니다.</div>
+  </div>
+  <div class="frame" style="margin-top:10px">발언할 사람 학번: <input type="text" id="spk" value="${esc(S.speaker)}" inputmode="numeric" maxlength="4" style="max-width:160px"></div>
+  <button class="btn wide" id="nx">완성하기 ▶</button>`;
+  $("#nx").onclick=()=>{
+    S.fA=$("#fA").value.trim(); S.fB=$("#fB").value.trim(); S.fD=$("#fD").value.trim(); S.fT=$("#fT").value; S.fR=$("#fR").value.trim(); S.speaker=$("#spk").value.trim();
+    if(!S.fA||!S.fB||!S.fD||S.fT===""||!S.fR){ alert("빈칸을 모두 채워 주세요."); return; }
+    save(); ws2(); };
 }
-function result(){
-  band("📸 캡처해서 패들렛에 올리기", "#7B3FB0");
-  app().innerHTML = `<h2>7차시 결과</h2>${cardHtml(false)}
-  <div class="res" style="margin-top:12px;border-color:var(--navy)"><div class="who" style="font-size:19px">🗣️ 모둠 발언문 ${S.speaker?`(발언: ${esc(S.speaker)})`:""}</div>
-   <p style="font-size:17px;line-height:1.8;margin:8px 0 0">${esc(S.final).replace(/\n/g,"<br>")}</p></div>
-  <div class="cam">📸 이 화면을 캡처해서 패들렛에 올려 주세요.</div>
-  <p class="sub" style="margin-top:12px">💾 이 내용은 <b>이 디벗</b>에 저장돼요. 다음 시간에 이 디벗으로 다시 열고 <b>이어 하기</b>를 누르면 발언문을 볼 수 있어요.</p>
+function paper2(){
+  const g=G[S.g], f=t=>`<span class="fill">${esc(t)}</span>`;
+  return `<div class="paper"><div class="hd">✏️ 학습지 ② 우리 모둠 발언문 ${S.speaker?`<span style="font-weight:400;color:var(--gray)">(발언: ${esc(S.speaker)})</span>`:""}</div>
+   우리는 ${f(g.name)} 입니다.<br>
+   우리는 ${f(S.fA)} 을(를) 얻고 싶고,<br>
+   ${f(S.fB)} 을(를) 지키고 싶습니다.<br>
+   그래서 우리는 ${f(S.fD)} 했습니다.<br>
+   ${f(G[+S.fT].name)} 에게 ${f(S.fR)} 을(를) 요구합니다.</div>`;
+}
+function ws2(){
+  band("✏️ 지금 학습지 ②를 써요", "#7B3FB0"); wsBadge("✏️ 지금 학습지 ②");
+  app().innerHTML = `<h2>✏️ 학습지 ②에 옮겨 적어요</h2>
+  <p class="sub">아래 화면은 <b>학습지 ②와 똑같은 모양</b>이에요. 주황색 글씨를 학습지의 같은 줄에 <b>각자</b> 옮겨 적어요.</p>
+  ${paper2()}
+  <div class="talk" style="margin-top:12px">💬 다음 시간에는 <b>누구든 발언자로 뽑힐 수 있어요.</b> 모두 자기 학습지에 적어요.</div>
+  <label class="check"><input type="checkbox" id="w2"> 학습지 ②를 각자 다 썼어요</label>
+  <div class="row"><button class="btn ghost" id="bk">◀ 발언 고치기</button><button class="btn" id="nx" style="flex:1">학습지 ③ 생각하기 ▶</button></div>`;
+  $("#bk").onclick=()=>finalStep();
+  $("#nx").onclick=()=>{ if(!$("#w2").checked){ alert("학습지 ②를 먼저 쓰고 체크해 주세요."); return; } ws3(); };
+}
+
+/* ===================== 학습지 ③ 생각 도우미 ===================== */
+const REQ = {
+ 0:[[1,"다시 입을 수 없는 옷은 보내지 않는 것"],[4,"헌 옷 수출을 줄이는 것"]],
+ 1:[[4,"'죽은 쓰레기' 옷의 수입을 막는 것"],[0,"헌 옷 수입을 계속 받아 주는 것"]],
+ 2:[[0,"재활용 비용을 함께 내는 것"],[5,"수거한 옷이 어디로 가는지 알려 주는 것"],[4,"옷을 덜 만드는 것"]],
+ 3:[[1,"헌 옷도 규제 대상에 넣는 것"],[4,"헌 옷 수출을 당장 금지하는 것"]],
+ 4:[[2,"주장의 근거를 보여 주는 것"],[1,"수입 금지 대신 상인의 생계도 생각하는 것"]],
+ 5:[[4,"옷을 덜 사는 것"],[2,"헌 옷을 수거함에 깨끗하게 넣는 것"]]
+};
+const EX3 = {
+ other:{g:"6모둠 소비자", w:"싸고 유행하는 옷 / 깨끗한 환경", r:"그린피스", q:"옷을 덜 사는 것", a:"필요한 옷만 사고, 안 입는 옷은 교환 행사를 이용하겠다", y:"싸고 유행하는 옷도 원하지만, 깨끗한 환경도 지키고 싶기"},
+ self6:{g:"1모둠 대한민국 정부", w:"처리 부담 줄이기 / 깨끗한 환경과 나라의 이미지", r:"가나 정부", q:"다시 입을 수 없는 옷은 보내지 않는 것", a:"수출하기 전에 옷을 고르는 기준을 만들겠다", y:"깨끗한 환경과 나라의 이미지를 지키고 싶기"}
+};
+function ws3(){
+  band("✏️ 학습지 ③ 생각하기", "#0F766E"); wsBadge("✏️ 지금 학습지 ③");
+  const g=G[S.g]; const cand=REQ[S.g]; const others=G.map((x,i)=>i).filter(i=>i!==S.g);
+  const ex = S.g===5 ? EX3.self6 : EX3.other;
+  app().innerHTML = `${header()}
+  <h2>✏️ 학습지 ③ 요구를 받는다면?</h2>
+  <p class="sub">회의에서는 다른 주체도 <b>우리에게 요구</b>해요. 미리 생각해 두면 바로 답할 수 있어요. 세 단계로 생각해요.</p>
+  ${turnTag()}
+  <div class="box4"><h3><span class="k" style="background:#1D5FA8">1</span>누가 우리에게 요구할까?</h3>
+    <div class="hint">우리 발언을 들으면 <b>누구의 '원하는 것'과 부딪칠까요?</b> 아래는 우리 모둠에 요구할 만한 주체예요.</div>
+    <div class="opts" id="cands">${cand.map((c,i)=>`<button class="opt" data-i="${i}"><b>${G[c[0]].name}</b> <span style="color:var(--gray);font-weight:400">· 힌트: ${c[1]}</span></button>`).join("")}</div>
+    <div class="frame" style="margin-top:6px">또는 다른 주체: <select id="who3"><option value="">고르기</option>${others.map(i=>`<option value="${i}" ${S.w3==i?"selected":""}>${G[i].name}</option>`).join("")}</select></div></div>
+  <div class="box4"><h3><span class="k" style="background:#C0641B">2</span>그 주체는 무엇을 요구할까?</h3>
+    <div class="hint"><b>그 주체의 입장</b>이 되어 한 문장으로 써요. 힌트를 그대로 써도, 고쳐 써도 돼요.</div>
+    <div class="frame"><input type="text" id="q3" value="${esc(S.q3||"")}" placeholder="무엇을 (~하는 것)">을(를) 요구한다.</div></div>
+  <div class="box4"><h3><span class="k" style="background:#23784A">3</span>우리는 어떻게 답할까?</h3>
+    <div class="chips" id="how">${["들어준다","조건을 붙여 들어준다","거절한다"].map(h=>`<button class="tg ${S.h3===h?"on":""}" data-v="${h}">${h}</button>`).join("")}</div>
+    <div class="frame">→ 우리는 <input type="text" id="a3" value="${esc(S.a3||"")}" placeholder="어떻게 하겠다">라고 답하겠다.</div>
+    <div class="saved" style="margin:10px 0 6px;font-size:15.5px">💡 까닭은 <b>우리가 원하는 것</b>에서 찾아요: <b>${esc(S.fA)}</b>, <b>${esc(S.fB)}</b></div>
+    <div class="frame">왜냐하면 <input type="text" id="y3" value="${esc(S.y3||"")}" placeholder="우리가 원하는 것과 이어서"> 때문이다.</div></div>
+  <details class="docs"><summary>👀 다른 모둠 예시 보기 (${ex.g})</summary>
+    <div class="paper" style="margin:8px 0"><span class="fill">${ex.r}</span>이(가) 우리에게 <span class="fill">${ex.q}</span>을(를) 요구하면<br>
+    → 우리는 <span class="fill">${ex.a}</span>라고 답하겠다.<br>왜냐하면 <span class="fill">${ex.y}</span> 때문이다.
+    <div style="font-size:14px;color:var(--gray);line-height:1.6;margin-top:6px">↳ 이 모둠이 원하는 것: ${ex.w}</div></div></details>
+  <button class="btn wide" id="nx">학습지 ③ 모양으로 보기 ▶</button>`;
+  $$("#cands .opt").forEach(b=>b.onclick=()=>{ $$("#cands .opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+    const c=cand[+b.dataset.i]; $("#who3").value=c[0]; if(!$("#q3").value.trim()) $("#q3").value=c[1]; nextTurn(); });
+  $$("#how .tg").forEach(b=>b.onclick=()=>{ $$("#how .tg").forEach(x=>x.classList.remove("on")); b.classList.add("on"); nextTurn(); });
+  let warned=false;
+  $("#nx").onclick=()=>{
+    S.w3=$("#who3").value; S.q3=$("#q3").value.trim(); const h=document.querySelector("#how .tg.on"); S.h3=h?h.dataset.v:""; S.a3=$("#a3").value.trim(); S.y3=$("#y3").value.trim(); save();
+    if(S.w3===""||!S.q3||!S.h3||!S.a3||!S.y3){ alert("세 단계를 모두 채워 주세요. (누가 / 무엇을 / 어떻게 답할지와 까닭)"); return; }
+    const keys=(S.fA+" "+S.fB).split(/[\s,·/()]+/).filter(w=>w.length>=2);
+    if(!warned && !keys.some(k=>S.y3.includes(k.slice(0,2)))){ warned=true; alert("🤖 까닭에 '우리가 원하는 것'이 들어갔나요?\n(" + S.fA + ", " + S.fB + ")\n고칠 필요가 없으면 한 번 더 누르세요."); return; }
+    ws3done(); };
+}
+function ws3done(){
+  band("✏️ 지금 학습지 ③을 써요", "#0F766E"); wsBadge("✏️ 지금 학습지 ③");
+  const f=t=>`<span class="fill">${esc(t)}</span>`;
+  app().innerHTML = `<h2>✏️ 학습지 ③에 옮겨 적어요</h2>
+  <p class="sub">아래 화면도 <b>학습지 ③과 똑같은 모양</b>이에요. 주황색 글씨를 <b>각자</b> 옮겨 적어요.</p>
+  <div class="paper"><div class="hd">✏️ 학습지 ③ 요구를 받는다면? <span style="font-weight:400;color:var(--gray)">(${esc(S.h3)})</span></div>
+   ${f(G[+S.w3].name)} 이(가) 우리에게 ${f(S.q3)} 을(를) 요구하면<br>
+   → 우리는 ${f(S.a3)} 라고 답하겠다.<br>
+   왜냐하면 ${f(S.y3)} 때문이다.</div>
+  <div class="box4" style="border-color:#E0A800;background:#FFFBEB"><h3>👥 짝과 서로 확인해요</h3>
+    <div class="hint">짝의 학습지를 보며 ①, ②, ③이 모두 채워졌는지 확인해요. 빈 곳이 있으면 지금 채워요.</div>
+    <label class="check"><input type="checkbox" id="w3"> 짝과 학습지 ①②③을 서로 확인했어요</label></div>
+  <div class="row"><button class="btn ghost" id="bk">◀ ③ 다시 생각하기</button><button class="btn" id="clr" style="flex:1;background:#0F766E">기록 지우고 마치기</button></div>
   <div class="box4" style="border-color:#0F766E"><h3>⏱️ 먼저 끝났나요?</h3>
-   ${REVIEW_URL ? `<p class="sub">1~6차시 복습 퀴즈를 <b>각자</b> 풀어 보세요.</p><a class="btn" href="${REVIEW_URL}" target="_blank" style="text-decoration:none">복습 퀴즈 열기</a>` : `<p class="sub">선생님이 알려 주는 <b>1~6차시 복습 퀴즈</b>를 각자 풀어 보세요.</p>`}</div>
-  <div class="row"><button class="btn ghost" id="bk">◀ 발언문 고치기</button></div>`;
-  $("#bk").onclick=()=>go(4);
+   ${REVIEW_URL ? `<p class="sub">1~6차시 복습 퀴즈를 <b>각자</b> 풀어 보세요.</p><a class="btn" href="${REVIEW_URL}" target="_blank" style="text-decoration:none">복습 퀴즈 열기</a>` : `<p class="sub">선생님이 알려 주는 <b>1~6차시 복습 퀴즈</b>를 각자 풀어 보세요.</p>`}</div>`;
+  $("#bk").onclick=()=>ws3();
+  $("#clr").onclick=()=>{
+    if(!$("#w3").checked){ alert("짝과 학습지 ①②③을 서로 확인하고 체크해 주세요."); return; }
+    if(!confirm("기록을 지우면 다시 볼 수 없어요. 학습지에 모두 옮겨 적었나요?")) return;
+    try{localStorage.removeItem(KEY)}catch(e){}
+    app().innerHTML=`<div class="gate"><div class="hand">👏</div><h2>수고했어요!</h2><p class="sub">기록을 지웠어요. 학습지는 선생님께 내고, 디벗을 반납해 주세요.<br>다음 시간에는 <b>학습지</b>를 들고 헌 옷 국제 회의에 참여해요!</p></div>`;
+    band("7차시 끝 · 디벗 반납", "#23784A"); wsBadge(""); };
 }
 
 /* ===================== 교사용 ===================== */
@@ -560,10 +688,10 @@ function teacher(){
   <table class="tt">
     <tr><th style="width:14%">시간</th><th>진행</th></tr>
     <tr><td>4분</td><td>도입: "지난주에 버린 옷은 어디로 갔을까?" 6차시 호르무즈(나라끼리 힘으로 다툼)와 대비 → "국제 사회에는 나라만 있을까?"</td></tr>
-    <tr><td>5분</td><td>① 행위 주체 퀴즈 (사례→유형, 유형→힘, O/X)</td></tr>
+    <tr><td>6분</td><td>시작 화면에서 학습지 확인 체크 → ① 행위 주체 퀴즈 (사례→유형, 유형→힘, O/X) → ✏️ 학습지 ① 멈춤 화면</td></tr>
     <tr><td>20분</td><td>② 종이 읽기 자료 + 조사 카드 네 칸 + 🤖 코치 → ✋ 선생님 확인 (코드)</td></tr>
     <tr><td>8분</td><td>③ 발언문(요구 문장) + 🤖 발언 점검</td></tr>
-    <tr><td>6분</td><td>④ 같은 모둠 두 짝이 발언문 하나로 합치기, 발언자 정하기 → 캡처, 패들렛 제출</td></tr>
+    <tr><td>8분</td><td>④ 모둠 발언 하나로 정하기(학습지 ②와 같은 모양) → ✏️ 학습지 ② 옮겨 적기 → 학습지 ③ 생각 도우미(누가 / 무엇을 / 어떻게 답할지) → ✏️ 학습지 ③ → 짝 확인 → 기록 지우고 반납</td></tr>
     <tr><td>남는 시간</td><td>먼저 끝난 학생: 1~6차시 복습 퀴즈(구글 폼, 개인)</td></tr>
   </table>
   <p class="sub"><b>🤖 코치가 하는 일 (규칙 기반, 외부 AI 아님)</b><br>
